@@ -1,0 +1,92 @@
+[
+  {
+    "sku": "OFF-001",
+    "name": "A4 Copy Paper (5 reams)",
+    "unit": "box",
+    "contract_price": 24.5
+  },
+  {
+    "sku": "OFF-002",
+    "name": "Ballpoint Pens (box of 50)",
+    "unit": "box",
+    "contract_price": 9.75
+  },
+  {
+    "sku": "OFF-003",
+    "name": "Sticky Notes (12-pack)",
+    "unit": "box",
+    "contract_price": 6.4
+  },
+  {
+    "sku": "OFF-004",
+    "name": "Heavy Duty Stapler",
+    "unit": "each",
+    "contract_price": 18.9
+  },
+  {
+    "sku": "PKG-001",
+    "name": "Corrugated Box, Medium",
+    "unit": "each",
+    "contract_price": 2.2
+  },
+  {
+    "sku": "PKG-002",
+    "name": "Bubble Wrap Roll 50m",
+    "unit": "each",
+    "contract_price": 31
+  },
+  {
+    "sku": "PKG-003",
+    "name": "Packing Tape 48mm (6-pack)",
+    "unit": "box",
+    "contract_price": 12.6
+  },
+  {
+    "sku": "PKG-004",
+    "name": "Pallet Stretch Film",
+    "unit": "each",
+    "contract_price": 14.25
+  },
+  {
+    "sku": "CLN-001",
+    "name": "Multi-Surface Cleaner 5L",
+    "unit": "each",
+    "contract_price": 11.8
+  },
+  {
+    "sku": "CLN-002",
+    "name": "Floor Disinfectant 10L",
+    "unit": "each",
+    "contract_price": 27.4
+  },
+  {
+    "sku": "CLN-003",
+    "name": "Microfibre Cloths (20-pack)",
+    "unit": "box",
+    "contract_price": 8.95
+  },
+  {
+    "sku": "CLN-004",
+    "name": "Degreaser Powder",
+    "unit": "kg",
+    "contract_price": 5.35
+  },
+  {
+    "sku": "PRT-001",
+    "name": "Hydraulic Hose Fitting",
+    "unit": "each",
+    "contract_price": 42
+  },
+  {
+    "sku": "PRT-002",
+    "name": "Conveyor Belt Bearing",
+    "unit": "each",
+    "contract_price": 118.5
+  },
+  {
+    "sku": "PRT-003",
+    "name": "Safety Valve 1 inch",
+    "unit": "each",
+    "contract_price": 205
+  }
+]

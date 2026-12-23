@@ -1,0 +1,713 @@
+[
+  {
+    "gr_number": "GR-1001",
+    "po_number": "PO-1001",
+    "date": "2026-02-09",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty_received": 465
+      },
+      {
+        "sku": "CLN-003",
+        "qty_received": 53
+      },
+      {
+        "sku": "CLN-002",
+        "qty_received": 473
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1002",
+    "po_number": "PO-1002",
+    "date": "2026-01-28",
+    "lines": [
+      {
+        "sku": "OFF-003",
+        "qty_received": 451
+      },
+      {
+        "sku": "OFF-001",
+        "qty_received": 48
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1003",
+    "po_number": "PO-1003",
+    "date": "2026-01-30",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty_received": 286
+      },
+      {
+        "sku": "PKG-001",
+        "qty_received": 459
+      },
+      {
+        "sku": "PKG-004",
+        "qty_received": 223
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1004",
+    "po_number": "PO-1004",
+    "date": "2026-02-08",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty_received": 447
+      },
+      {
+        "sku": "OFF-003",
+        "qty_received": 222
+      },
+      {
+        "sku": "OFF-004",
+        "qty_received": 277
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1005",
+    "po_number": "PO-1005",
+    "date": "2026-02-17",
+    "lines": [
+      {
+        "sku": "CLN-002",
+        "qty_received": 487
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1006",
+    "po_number": "PO-1006",
+    "date": "2026-02-21",
+    "lines": [
+      {
+        "sku": "PRT-003",
+        "qty_received": 170
+      },
+      {
+        "sku": "PRT-002",
+        "qty_received": 399
+      },
+      {
+        "sku": "PRT-001",
+        "qty_received": 202
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1007",
+    "po_number": "PO-1007",
+    "date": "2026-02-13",
+    "lines": [
+      {
+        "sku": "PRT-001",
+        "qty_received": 112
+      },
+      {
+        "sku": "PRT-003",
+        "qty_received": 306
+      },
+      {
+        "sku": "PRT-002",
+        "qty_received": 250
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1008",
+    "po_number": "PO-1008",
+    "date": "2026-02-16",
+    "lines": [
+      {
+        "sku": "OFF-003",
+        "qty_received": 495
+      },
+      {
+        "sku": "OFF-002",
+        "qty_received": 90
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1009",
+    "po_number": "PO-1009",
+    "date": "2026-02-10",
+    "lines": [
+      {
+        "sku": "PRT-003",
+        "qty_received": 205
+      },
+      {
+        "sku": "PRT-001",
+        "qty_received": 175
+      },
+      {
+        "sku": "PRT-002",
+        "qty_received": 449
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1010",
+    "po_number": "PO-1010",
+    "date": "2026-02-08",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty_received": 118
+      },
+      {
+        "sku": "CLN-003",
+        "qty_received": 93
+      },
+      {
+        "sku": "CLN-001",
+        "qty_received": 351
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1012",
+    "po_number": "PO-1012",
+    "date": "2026-01-19",
+    "lines": [
+      {
+        "sku": "OFF-001",
+        "qty_received": 231
+      },
+      {
+        "sku": "OFF-004",
+        "qty_received": 81
+      },
+      {
+        "sku": "OFF-003",
+        "qty_received": 313
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1014",
+    "po_number": "PO-1014",
+    "date": "2026-01-19",
+    "lines": [
+      {
+        "sku": "OFF-001",
+        "qty_received": 304
+      },
+      {
+        "sku": "OFF-004",
+        "qty_received": 182
+      },
+      {
+        "sku": "OFF-003",
+        "qty_received": 229
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1015",
+    "po_number": "PO-1015",
+    "date": "2026-02-20",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty_received": 189
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1016",
+    "po_number": "PO-1016",
+    "date": "2026-02-15",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty_received": 144
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1017",
+    "po_number": "PO-1017",
+    "date": "2026-02-02",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty_received": 395
+      },
+      {
+        "sku": "OFF-004",
+        "qty_received": 106
+      },
+      {
+        "sku": "OFF-003",
+        "qty_received": 337
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1018",
+    "po_number": "PO-1018",
+    "date": "2026-02-02",
+    "lines": [
+      {
+        "sku": "PRT-002",
+        "qty_received": 141
+      },
+      {
+        "sku": "PRT-003",
+        "qty_received": 270
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1019",
+    "po_number": "PO-1019",
+    "date": "2026-02-20",
+    "lines": [
+      {
+        "sku": "PKG-003",
+        "qty_received": 58
+      },
+      {
+        "sku": "CLN-002",
+        "qty_received": 413
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1020",
+    "po_number": "PO-1020",
+    "date": "2026-02-03",
+    "lines": [
+      {
+        "sku": "PRT-003",
+        "qty_received": 378
+      },
+      {
+        "sku": "PRT-001",
+        "qty_received": 334
+      },
+      {
+        "sku": "PRT-002",
+        "qty_received": 401
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1021",
+    "po_number": "PO-1021",
+    "date": "2026-01-27",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty_received": 340
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1022",
+    "po_number": "PO-1022",
+    "date": "2026-01-22",
+    "lines": [
+      {
+        "sku": "CLN-003",
+        "qty_received": 477
+      },
+      {
+        "sku": "CLN-001",
+        "qty_received": 140
+      },
+      {
+        "sku": "CLN-002",
+        "qty_received": 264
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1023",
+    "po_number": "PO-1023",
+    "date": "2026-01-16",
+    "lines": [
+      {
+        "sku": "PRT-001",
+        "qty_received": 278
+      },
+      {
+        "sku": "PRT-003",
+        "qty_received": 484
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1024",
+    "po_number": "PO-1024",
+    "date": "2026-02-06",
+    "lines": [
+      {
+        "sku": "OFF-001",
+        "qty_received": 442
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1025",
+    "po_number": "PO-1025",
+    "date": "2026-02-02",
+    "lines": [
+      {
+        "sku": "OFF-001",
+        "qty_received": 84
+      },
+      {
+        "sku": "OFF-004",
+        "qty_received": 144
+      },
+      {
+        "sku": "OFF-003",
+        "qty_received": 480
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1026",
+    "po_number": "PO-1026",
+    "date": "2026-02-21",
+    "lines": [
+      {
+        "sku": "PRT-002",
+        "qty_received": 453
+      },
+      {
+        "sku": "PRT-001",
+        "qty_received": 277
+      },
+      {
+        "sku": "PRT-003",
+        "qty_received": 241
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1027",
+    "po_number": "PO-1027",
+    "date": "2026-02-16",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty_received": 31
+      },
+      {
+        "sku": "OFF-004",
+        "qty_received": 92
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1028",
+    "po_number": "PO-1028",
+    "date": "2026-02-14",
+    "lines": [
+      {
+        "sku": "CLN-003",
+        "qty_received": 353
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1029",
+    "po_number": "PO-1029",
+    "date": "2026-02-10",
+    "lines": [
+      {
+        "sku": "PRT-003",
+        "qty_received": 245
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1030",
+    "po_number": "PO-1030",
+    "date": "2026-01-29",
+    "lines": [
+      {
+        "sku": "PKG-001",
+        "qty_received": 393
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1031",
+    "po_number": "PO-1031",
+    "date": "2026-01-15",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty_received": 122
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1032",
+    "po_number": "PO-1032",
+    "date": "2026-01-31",
+    "lines": [
+      {
+        "sku": "OFF-001",
+        "qty_received": 110
+      },
+      {
+        "sku": "OFF-002",
+        "qty_received": 395
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1033",
+    "po_number": "PO-1033",
+    "date": "2026-02-18",
+    "lines": [
+      {
+        "sku": "PRT-001",
+        "qty_received": 252
+      },
+      {
+        "sku": "PRT-003",
+        "qty_received": 477
+      },
+      {
+        "sku": "PRT-002",
+        "qty_received": 96
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1035",
+    "po_number": "PO-1035",
+    "date": "2026-01-21",
+    "lines": [
+      {
+        "sku": "PKG-003",
+        "qty_received": 359
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1036",
+    "po_number": "PO-1036",
+    "date": "2026-02-15",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty_received": 52
+      },
+      {
+        "sku": "CLN-001",
+        "qty_received": 76
+      },
+      {
+        "sku": "CLN-003",
+        "qty_received": 498
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1037",
+    "po_number": "PO-1037",
+    "date": "2026-01-23",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty_received": 180
+      },
+      {
+        "sku": "CLN-003",
+        "qty_received": 110
+      },
+      {
+        "sku": "CLN-001",
+        "qty_received": 264
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1038",
+    "po_number": "PO-1038",
+    "date": "2026-02-23",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty_received": 133
+      },
+      {
+        "sku": "OFF-001",
+        "qty_received": 257
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1039",
+    "po_number": "PO-1039",
+    "date": "2026-02-01",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty_received": 298
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1040",
+    "po_number": "PO-1040",
+    "date": "2026-02-10",
+    "lines": [
+      {
+        "sku": "OFF-004",
+        "qty_received": 11
+      },
+      {
+        "sku": "OFF-002",
+        "qty_received": 349
+      },
+      {
+        "sku": "OFF-003",
+        "qty_received": 99
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1041",
+    "po_number": "PO-1041",
+    "date": "2026-01-21",
+    "lines": [
+      {
+        "sku": "PKG-004",
+        "qty_received": 227
+      },
+      {
+        "sku": "CLN-002",
+        "qty_received": 239
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1042",
+    "po_number": "PO-1042",
+    "date": "2026-01-27",
+    "lines": [
+      {
+        "sku": "OFF-004",
+        "qty_received": 36
+      },
+      {
+        "sku": "OFF-001",
+        "qty_received": 264
+      },
+      {
+        "sku": "OFF-003",
+        "qty_received": 240
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1043",
+    "po_number": "PO-1043",
+    "date": "2026-02-14",
+    "lines": [
+      {
+        "sku": "CLN-001",
+        "qty_received": 408
+      },
+      {
+        "sku": "CLN-003",
+        "qty_received": 480
+      },
+      {
+        "sku": "CLN-004",
+        "qty_received": 408
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1044",
+    "po_number": "PO-1044",
+    "date": "2026-02-08",
+    "lines": [
+      {
+        "sku": "OFF-001",
+        "qty_received": 391
+      },
+      {
+        "sku": "OFF-003",
+        "qty_received": 170
+      },
+      {
+        "sku": "OFF-002",
+        "qty_received": 422
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1046",
+    "po_number": "PO-1046",
+    "date": "2026-01-17",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty_received": 345
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1047",
+    "po_number": "PO-1047",
+    "date": "2026-02-05",
+    "lines": [
+      {
+        "sku": "PRT-001",
+        "qty_received": 238
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1048",
+    "po_number": "PO-1048",
+    "date": "2026-02-08",
+    "lines": [
+      {
+        "sku": "OFF-001",
+        "qty_received": 302
+      },
+      {
+        "sku": "OFF-003",
+        "qty_received": 419
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-1050",
+    "po_number": "PO-1050",
+    "date": "2026-01-20",
+    "lines": [
+      {
+        "sku": "OFF-003",
+        "qty_received": 321
+      },
+      {
+        "sku": "OFF-001",
+        "qty_received": 10
+      },
+      {
+        "sku": "OFF-002",
+        "qty_received": 209
+      }
+    ]
+  }
+]

@@ -140,31 +140,7 @@ export interface Truth {
   explanation: string;
 }
 
-export interface CaseFile {
-  id: string;
-  split: Split;
-  invoice: Invoice;
-  po: PurchaseOrder | null;
-  goods_receipt: GoodsReceipt | null;
-  other_invoices: Invoice[];
-  vendor_master: Vendor;
-  truth: Truth;
-}
 
-export interface CaseIndexEntry {
-  id: string;
-  fault_type: FaultType;
-  split: Split;
-}
-
-/** Working copy used while a fault is being injected. */
-export interface CaseDraft {
-  invoice: Invoice;
-  po: PurchaseOrder | null;
-  goods_receipt: GoodsReceipt | null;
-  other_invoices: Invoice[];
-  vendor_master: Vendor;
-}
 
 
 export interface Erp {

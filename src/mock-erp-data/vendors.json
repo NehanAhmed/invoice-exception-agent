@@ -1,0 +1,135 @@
+[
+  {
+    "id": "V01",
+    "name": "Harbor Paper & Office Co.",
+    "tax_id": "TX-100247",
+    "bank_account": "FAKE-BANK-0001-2237",
+    "payment_terms_days": 30,
+    "contact_email": "billing@v01.example",
+    "skus": [
+      "OFF-001",
+      "OFF-002",
+      "OFF-003"
+    ]
+  },
+  {
+    "id": "V02",
+    "name": "Crestline Packaging Ltd.",
+    "tax_id": "TX-100264",
+    "bank_account": "FAKE-BANK-0002-2274",
+    "payment_terms_days": 30,
+    "contact_email": "billing@v02.example",
+    "skus": [
+      "PKG-001",
+      "PKG-002",
+      "PKG-003",
+      "PKG-004"
+    ]
+  },
+  {
+    "id": "V03",
+    "name": "BrightWash Cleaning Supplies",
+    "tax_id": "TX-100281",
+    "bank_account": "FAKE-BANK-0003-2311",
+    "payment_terms_days": 45,
+    "contact_email": "billing@v03.example",
+    "skus": [
+      "CLN-001",
+      "CLN-002",
+      "CLN-003",
+      "CLN-004"
+    ]
+  },
+  {
+    "id": "V04",
+    "name": "Ironpeak Industrial Parts",
+    "tax_id": "TX-100298",
+    "bank_account": "FAKE-BANK-0004-2348",
+    "payment_terms_days": 60,
+    "contact_email": "billing@v04.example",
+    "skus": [
+      "PRT-001",
+      "PRT-002",
+      "PRT-003"
+    ]
+  },
+  {
+    "id": "V05",
+    "name": "Meadowbrook Office Essentials",
+    "tax_id": "TX-100315",
+    "bank_account": "FAKE-BANK-0005-2385",
+    "payment_terms_days": 30,
+    "contact_email": "billing@v05.example",
+    "skus": [
+      "OFF-002",
+      "OFF-003",
+      "OFF-004"
+    ]
+  },
+  {
+    "id": "V06",
+    "name": "Summit Packaging Works",
+    "tax_id": "TX-100332",
+    "bank_account": "FAKE-BANK-0006-2422",
+    "payment_terms_days": 45,
+    "contact_email": "billing@v06.example",
+    "skus": [
+      "PKG-001",
+      "PKG-003",
+      "PKG-004"
+    ]
+  },
+  {
+    "id": "V07",
+    "name": "Greenleaf Facility Care",
+    "tax_id": "TX-100349",
+    "bank_account": "FAKE-BANK-0007-2459",
+    "payment_terms_days": 30,
+    "contact_email": "billing@v07.example",
+    "skus": [
+      "CLN-001",
+      "CLN-003",
+      "CLN-004"
+    ]
+  },
+  {
+    "id": "V08",
+    "name": "Vanguard Mechanical Supply",
+    "tax_id": "TX-100366",
+    "bank_account": "FAKE-BANK-0008-2496",
+    "payment_terms_days": 60,
+    "contact_email": "billing@v08.example",
+    "skus": [
+      "PRT-001",
+      "PRT-002",
+      "PRT-003"
+    ]
+  },
+  {
+    "id": "V09",
+    "name": "Lakeside Stationery House",
+    "tax_id": "TX-100383",
+    "bank_account": "FAKE-BANK-0009-2533",
+    "payment_terms_days": 30,
+    "contact_email": "billing@v09.example",
+    "skus": [
+      "OFF-001",
+      "OFF-003",
+      "OFF-004"
+    ]
+  },
+  {
+    "id": "V10",
+    "name": "Redwood Logistics Supplies",
+    "tax_id": "TX-100400",
+    "bank_account": "FAKE-BANK-0010-2570",
+    "payment_terms_days": 45,
+    "contact_email": "billing@v10.example",
+    "skus": [
+      "PKG-002",
+      "PKG-003",
+      "PKG-004",
+      "CLN-002"
+    ]
+  }
+]

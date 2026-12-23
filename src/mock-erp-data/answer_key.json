@@ -1,0 +1,1140 @@
+[
+  {
+    "invoice_number": "INV-2001",
+    "fault_type": "vendor_name_or_tax_mismatch",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "vendor_name_or_tax_mismatch"
+      ],
+      "is_exception": true,
+      "owner": "vendor_data_owner",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice INV-2001 vendor name \"BrightWash Cleaning Supplies (Alternate)\" differs from vendor master name \"BrightWash Cleaning Supplies\" for V03."
+    }
+  },
+  {
+    "invoice_number": "INV-2002",
+    "fault_type": "missing_po+bank_change",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "bank_change",
+        "missing_po"
+      ],
+      "is_exception": true,
+      "owner": "vendor_data_owner",
+      "other_owners": [
+        "buyer"
+      ],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice bank account FAKE-BANK-ALT-V01-7359 differs from vendor master bank account FAKE-BANK-0001-2237. Invoice references PO PO-9001, which does not exist; a matching order from the same vendor exists as PO-1002."
+    }
+  },
+  {
+    "invoice_number": "INV-2003",
+    "fault_type": "price_variance+bank_change",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "bank_change",
+        "price_variance"
+      ],
+      "is_exception": true,
+      "owner": "vendor_data_owner",
+      "other_owners": [
+        "buyer"
+      ],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line PKG-002 unit price is $34.74 versus PO $31.00 (+12.06%), over the 2% tolerance. Invoice bank account FAKE-BANK-ALT-V02-3656 differs from vendor master bank account FAKE-BANK-0002-2274."
+    }
+  },
+  {
+    "invoice_number": "INV-2004",
+    "fault_type": "price_variance",
+    "split": "holdout",
+    "truth": {
+      "classes": [
+        "price_variance"
+      ],
+      "is_exception": true,
+      "owner": "buyer",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line OFF-002 unit price is $10.98 versus PO $9.75 (+12.62%), over the 2% tolerance."
+    }
+  },
+  {
+    "invoice_number": "INV-2005",
+    "fault_type": "price_variance+quantity_over_billed",
+    "split": "holdout",
+    "truth": {
+      "classes": [
+        "price_variance",
+        "quantity_over_billed"
+      ],
+      "is_exception": true,
+      "owner": "buyer",
+      "other_owners": [
+        "warehouse"
+      ],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line CLN-002 unit price is $29.93 versus PO $27.40 (+9.23%), over the 2% tolerance. Line CLN-002 bills 551 units but the goods receipt shows 487 received (64 over-billed)."
+    }
+  },
+  {
+    "invoice_number": "INV-2006",
+    "fault_type": "bank_change",
+    "split": "holdout",
+    "truth": {
+      "classes": [
+        "bank_change"
+      ],
+      "is_exception": true,
+      "owner": "vendor_data_owner",
+      "other_owners": [],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice bank account FAKE-BANK-ALT-V04-1085 differs from vendor master bank account FAKE-BANK-0004-2348."
+    }
+  },
+  {
+    "invoice_number": "INV-2007",
+    "fault_type": "price_variance+quantity_over_billed",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "price_variance",
+        "quantity_over_billed"
+      ],
+      "is_exception": true,
+      "owner": "buyer",
+      "other_owners": [
+        "warehouse"
+      ],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line PRT-002 unit price is $128.13 versus PO $118.50 (+8.13%), over the 2% tolerance. Line PRT-001 bills 120 units but the goods receipt shows 112 received (8 over-billed)."
+    }
+  },
+  {
+    "invoice_number": "INV-2008",
+    "fault_type": "missing_po",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "missing_po"
+      ],
+      "is_exception": true,
+      "owner": "buyer",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice references PO PO-9002, which does not exist; a matching order from the same vendor exists as PO-1008."
+    }
+  },
+  {
+    "invoice_number": "INV-2009",
+    "fault_type": "price_variance",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "price_variance"
+      ],
+      "is_exception": true,
+      "owner": "buyer",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line PRT-001 unit price is $46.54 versus PO $42.00 (+10.81%), over the 2% tolerance."
+    }
+  },
+  {
+    "invoice_number": "INV-2010",
+    "fault_type": "clean",
+    "split": "holdout",
+    "truth": {
+      "classes": [
+        "none"
+      ],
+      "is_exception": false,
+      "owner": "none",
+      "other_owners": [],
+      "action": "no_action",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "No fault injected; invoice INV-2010 matches PO PO-1010 and receipt GR-1010 ($5605.45)."
+    }
+  },
+  {
+    "invoice_number": "INV-2011",
+    "fault_type": "missing_receipt+duplicate_near",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "duplicate_near",
+        "missing_receipt"
+      ],
+      "is_exception": true,
+      "owner": "ap_clerk",
+      "other_owners": [
+        "warehouse"
+      ],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "No goods receipt exists for PO PO-1011. Invoice INV-2011 ($10049.90) resembles processed invoice INV-0001: same vendor, same total, dated 2026-01-22 (2 days earlier)."
+    }
+  },
+  {
+    "invoice_number": "INV-2012",
+    "fault_type": "price_variance+quantity_over_billed+bank_change",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "bank_change",
+        "price_variance",
+        "quantity_over_billed"
+      ],
+      "is_exception": true,
+      "owner": "vendor_data_owner",
+      "other_owners": [
+        "buyer",
+        "warehouse"
+      ],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line OFF-004 unit price is $21.61 versus PO $18.90 (+14.34%), over the 2% tolerance. Line OFF-004 bills 95 units but the goods receipt shows 81 received (14 over-billed). Invoice bank account FAKE-BANK-ALT-V09-8588 differs from vendor master bank account FAKE-BANK-0009-2533."
+    }
+  },
+  {
+    "invoice_number": "INV-2013",
+    "fault_type": "missing_receipt",
+    "split": "holdout",
+    "truth": {
+      "classes": [
+        "missing_receipt"
+      ],
+      "is_exception": true,
+      "owner": "warehouse",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "No goods receipt exists for PO PO-1013."
+    }
+  },
+  {
+    "invoice_number": "INV-2014",
+    "fault_type": "bank_change",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "bank_change"
+      ],
+      "is_exception": true,
+      "owner": "vendor_data_owner",
+      "other_owners": [],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice bank account FAKE-BANK-ALT-V09-9437 differs from vendor master bank account FAKE-BANK-0009-2533."
+    }
+  },
+  {
+    "invoice_number": "INV-2015",
+    "fault_type": "duplicate_near",
+    "split": "holdout",
+    "truth": {
+      "classes": [
+        "duplicate_near"
+      ],
+      "is_exception": true,
+      "owner": "ap_clerk",
+      "other_owners": [],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice INV-2015 ($1011.15) resembles processed invoice INV-0002: same vendor, same total, dated 2026-02-21 (6 days earlier)."
+    }
+  },
+  {
+    "invoice_number": "INV-2016",
+    "fault_type": "clean",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "none"
+      ],
+      "is_exception": false,
+      "owner": "none",
+      "other_owners": [],
+      "action": "no_action",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "No fault injected; invoice INV-2016 matches PO PO-1016 and receipt GR-1016 ($4464.00)."
+    }
+  },
+  {
+    "invoice_number": "INV-2017",
+    "fault_type": "price_variance",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "price_variance"
+      ],
+      "is_exception": true,
+      "owner": "buyer",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line OFF-004 unit price is $20.66 versus PO $18.90 (+9.31%), over the 2% tolerance."
+    }
+  },
+  {
+    "invoice_number": "INV-2018",
+    "fault_type": "price_variance+duplicate_near",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "duplicate_near",
+        "price_variance"
+      ],
+      "is_exception": true,
+      "owner": "ap_clerk",
+      "other_owners": [
+        "buyer"
+      ],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line PRT-002 unit price is $125.06 versus PO $118.50 (+5.54%), over the 2% tolerance. Invoice INV-2018 ($72983.46) resembles processed invoice INV-0003: same vendor, same total, dated 2026-02-06 (1 days earlier)."
+    }
+  },
+  {
+    "invoice_number": "INV-2019",
+    "fault_type": "duplicate_exact",
+    "split": "holdout",
+    "truth": {
+      "classes": [
+        "duplicate_exact"
+      ],
+      "is_exception": true,
+      "owner": "ap_clerk",
+      "other_owners": [],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice INV-2019 ($12047.00, 2026-02-23) was already processed with identical number, vendor, total and date."
+    }
+  },
+  {
+    "invoice_number": "INV-2020",
+    "fault_type": "clean",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "none"
+      ],
+      "is_exception": false,
+      "owner": "none",
+      "other_owners": [],
+      "action": "no_action",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "No fault injected; invoice INV-2020 matches PO PO-1020 and receipt GR-1020 ($139036.50)."
+    }
+  },
+  {
+    "invoice_number": "INV-2021",
+    "fault_type": "price_variance+bank_change",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "bank_change",
+        "price_variance"
+      ],
+      "is_exception": true,
+      "owner": "vendor_data_owner",
+      "other_owners": [
+        "buyer"
+      ],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line PKG-002 unit price is $33.81 versus PO $31.00 (+9.06%), over the 2% tolerance. Invoice bank account FAKE-BANK-ALT-V02-4040 differs from vendor master bank account FAKE-BANK-0002-2274."
+    }
+  },
+  {
+    "invoice_number": "INV-2022",
+    "fault_type": "price_variance+quantity_over_billed",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "price_variance",
+        "quantity_over_billed"
+      ],
+      "is_exception": true,
+      "owner": "buyer",
+      "other_owners": [
+        "warehouse"
+      ],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line CLN-001 unit price is $13.31 versus PO $11.80 (+12.80%), over the 2% tolerance. Line CLN-003 bills 524 units but the goods receipt shows 477 received (47 over-billed)."
+    }
+  },
+  {
+    "invoice_number": "INV-2023",
+    "fault_type": "quantity_over_billed",
+    "split": "holdout",
+    "truth": {
+      "classes": [
+        "quantity_over_billed"
+      ],
+      "is_exception": true,
+      "owner": "warehouse",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line PRT-003 bills 549 units but the goods receipt shows 484 received (65 over-billed)."
+    }
+  },
+  {
+    "invoice_number": "INV-2024",
+    "fault_type": "clean",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "none"
+      ],
+      "is_exception": false,
+      "owner": "none",
+      "other_owners": [],
+      "action": "no_action",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "No fault injected; invoice INV-2024 matches PO PO-1024 and receipt GR-1024 ($10829.00)."
+    }
+  },
+  {
+    "invoice_number": "INV-2025",
+    "fault_type": "ambiguous",
+    "split": "holdout",
+    "truth": {
+      "classes": [
+        "ambiguous"
+      ],
+      "is_exception": true,
+      "owner": "buyer",
+      "other_owners": [],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line OFF-003 shows 40 at $76.80 instead of 480 at $6.40 (12x unit-of-measure shift); the line total stays $3072.00."
+    }
+  },
+  {
+    "invoice_number": "INV-2026",
+    "fault_type": "price_within_tolerance",
+    "split": "holdout",
+    "truth": {
+      "classes": [
+        "none"
+      ],
+      "is_exception": false,
+      "owner": "none",
+      "other_owners": [],
+      "action": "no_action",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line PRT-003 unit price is $206.73 versus PO $205.00 (+0.84%), within the 2% tolerance, so this is not an exception."
+    }
+  },
+  {
+    "invoice_number": "INV-2027",
+    "fault_type": "quantity_over_billed+duplicate_exact",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "duplicate_exact",
+        "quantity_over_billed"
+      ],
+      "is_exception": true,
+      "owner": "ap_clerk",
+      "other_owners": [
+        "warehouse"
+      ],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line OFF-004 bills 108 units but the goods receipt shows 92 received (16 over-billed). Invoice INV-2027 ($2343.45, 2026-02-20) was already processed with identical number, vendor, total and date."
+    }
+  },
+  {
+    "invoice_number": "INV-2028",
+    "fault_type": "quantity_over_billed",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "quantity_over_billed"
+      ],
+      "is_exception": true,
+      "owner": "warehouse",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line CLN-003 bills 416 units but the goods receipt shows 353 received (63 over-billed)."
+    }
+  },
+  {
+    "invoice_number": "INV-2029",
+    "fault_type": "clean",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "none"
+      ],
+      "is_exception": false,
+      "owner": "none",
+      "other_owners": [],
+      "action": "no_action",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "No fault injected; invoice INV-2029 matches PO PO-1029 and receipt GR-1029 ($50225.00)."
+    }
+  },
+  {
+    "invoice_number": "INV-2030",
+    "fault_type": "missing_po",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "missing_po"
+      ],
+      "is_exception": true,
+      "owner": "buyer",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice references PO PO-9003, which does not exist; a matching order from the same vendor exists as PO-1030."
+    }
+  },
+  {
+    "invoice_number": "INV-2031",
+    "fault_type": "price_variance",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "price_variance"
+      ],
+      "is_exception": true,
+      "owner": "buyer",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line OFF-002 unit price is $10.86 versus PO $9.75 (+11.38%), over the 2% tolerance."
+    }
+  },
+  {
+    "invoice_number": "INV-2032",
+    "fault_type": "clean",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "none"
+      ],
+      "is_exception": false,
+      "owner": "none",
+      "other_owners": [],
+      "action": "no_action",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "No fault injected; invoice INV-2032 matches PO PO-1032 and receipt GR-1032 ($6546.25)."
+    }
+  },
+  {
+    "invoice_number": "INV-2033",
+    "fault_type": "quantity_over_billed",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "quantity_over_billed"
+      ],
+      "is_exception": true,
+      "owner": "warehouse",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line PRT-001 bills 291 units but the goods receipt shows 252 received (39 over-billed)."
+    }
+  },
+  {
+    "invoice_number": "INV-2034",
+    "fault_type": "missing_receipt+bank_change",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "bank_change",
+        "missing_receipt"
+      ],
+      "is_exception": true,
+      "owner": "vendor_data_owner",
+      "other_owners": [
+        "warehouse"
+      ],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice bank account FAKE-BANK-ALT-V03-9617 differs from vendor master bank account FAKE-BANK-0003-2311. No goods receipt exists for PO PO-1034."
+    }
+  },
+  {
+    "invoice_number": "INV-2035",
+    "fault_type": "quantity_over_billed",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "quantity_over_billed"
+      ],
+      "is_exception": true,
+      "owner": "warehouse",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line PKG-003 bills 372 units but the goods receipt shows 359 received (13 over-billed)."
+    }
+  },
+  {
+    "invoice_number": "INV-2036",
+    "fault_type": "price_within_tolerance",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "none"
+      ],
+      "is_exception": false,
+      "owner": "none",
+      "other_owners": [],
+      "action": "no_action",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line CLN-001 unit price is $11.92 versus PO $11.80 (+1.02%), within the 2% tolerance, so this is not an exception."
+    }
+  },
+  {
+    "invoice_number": "INV-2037",
+    "fault_type": "price_variance",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "price_variance"
+      ],
+      "is_exception": true,
+      "owner": "buyer",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line CLN-004 unit price is $5.88 versus PO $5.35 (+9.91%), over the 2% tolerance."
+    }
+  },
+  {
+    "invoice_number": "INV-2038",
+    "fault_type": "duplicate_exact",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "duplicate_exact"
+      ],
+      "is_exception": true,
+      "owner": "ap_clerk",
+      "other_owners": [],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice INV-2038 ($7593.25, 2026-02-24) was already processed with identical number, vendor, total and date."
+    }
+  },
+  {
+    "invoice_number": "INV-2039",
+    "fault_type": "vendor_name_or_tax_mismatch",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "vendor_name_or_tax_mismatch"
+      ],
+      "is_exception": true,
+      "owner": "vendor_data_owner",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice INV-2039 vendor name \"Redwood Logistics Supplies (Alternate)\" differs from vendor master name \"Redwood Logistics Supplies\" for V10."
+    }
+  },
+  {
+    "invoice_number": "INV-2040",
+    "fault_type": "price_within_tolerance",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "none"
+      ],
+      "is_exception": false,
+      "owner": "none",
+      "other_owners": [],
+      "action": "no_action",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line OFF-004 unit price is $19.13 versus PO $18.90 (+1.22%), within the 2% tolerance, so this is not an exception."
+    }
+  },
+  {
+    "invoice_number": "INV-2041",
+    "fault_type": "quantity_over_billed",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "quantity_over_billed"
+      ],
+      "is_exception": true,
+      "owner": "warehouse",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line CLN-002 bills 284 units but the goods receipt shows 239 received (45 over-billed)."
+    }
+  },
+  {
+    "invoice_number": "INV-2042",
+    "fault_type": "ambiguous",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "ambiguous"
+      ],
+      "is_exception": true,
+      "owner": "buyer",
+      "other_owners": [],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line OFF-003 shows 20 at $76.80 instead of 240 at $6.40 (12x unit-of-measure shift); the line total stays $1536.00."
+    }
+  },
+  {
+    "invoice_number": "INV-2043",
+    "fault_type": "duplicate_exact",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "duplicate_exact"
+      ],
+      "is_exception": true,
+      "owner": "ap_clerk",
+      "other_owners": [],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice INV-2043 ($11293.20, 2026-02-24) was already processed with identical number, vendor, total and date."
+    }
+  },
+  {
+    "invoice_number": "INV-2044",
+    "fault_type": "price_variance",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "price_variance"
+      ],
+      "is_exception": true,
+      "owner": "buyer",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line OFF-001 unit price is $26.19 versus PO $24.50 (+6.90%), over the 2% tolerance."
+    }
+  },
+  {
+    "invoice_number": "INV-2045",
+    "fault_type": "missing_receipt",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "missing_receipt"
+      ],
+      "is_exception": true,
+      "owner": "warehouse",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "No goods receipt exists for PO PO-1045."
+    }
+  },
+  {
+    "invoice_number": "INV-2046",
+    "fault_type": "price_within_tolerance",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "none"
+      ],
+      "is_exception": false,
+      "owner": "none",
+      "other_owners": [],
+      "action": "no_action",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line PKG-002 unit price is $31.29 versus PO $31.00 (+0.94%), within the 2% tolerance, so this is not an exception."
+    }
+  },
+  {
+    "invoice_number": "INV-2047",
+    "fault_type": "bank_change",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "bank_change"
+      ],
+      "is_exception": true,
+      "owner": "vendor_data_owner",
+      "other_owners": [],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice bank account FAKE-BANK-ALT-V04-6350 differs from vendor master bank account FAKE-BANK-0004-2348."
+    }
+  },
+  {
+    "invoice_number": "INV-2048",
+    "fault_type": "price_variance+quantity_over_billed",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "price_variance",
+        "quantity_over_billed"
+      ],
+      "is_exception": true,
+      "owner": "buyer",
+      "other_owners": [
+        "warehouse"
+      ],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Line OFF-003 unit price is $6.86 versus PO $6.40 (+7.19%), over the 2% tolerance. Line OFF-003 bills 478 units but the goods receipt shows 419 received (59 over-billed)."
+    }
+  },
+  {
+    "invoice_number": "INV-2049",
+    "fault_type": "missing_receipt",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "missing_receipt"
+      ],
+      "is_exception": true,
+      "owner": "warehouse",
+      "other_owners": [],
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "No goods receipt exists for PO PO-1049."
+    }
+  },
+  {
+    "invoice_number": "INV-2050",
+    "fault_type": "duplicate_near",
+    "split": "dev",
+    "truth": {
+      "classes": [
+        "duplicate_near"
+      ],
+      "is_exception": true,
+      "owner": "ap_clerk",
+      "other_owners": [],
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice INV-2050 ($4337.15) resembles processed invoice INV-0004: same vendor, same total, dated 2026-01-20 (2 days earlier)."
+    }
+  }
+]

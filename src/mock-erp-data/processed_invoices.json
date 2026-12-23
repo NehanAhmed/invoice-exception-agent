@@ -1,0 +1,944 @@
+[
+  {
+    "invoice_number": "INV-0020",
+    "vendor_id": "V06",
+    "po_number": "PO-0884",
+    "date": "2025-12-24",
+    "lines": [
+      {
+        "sku": "PKG-004",
+        "qty": 174,
+        "unit_price": 14.25
+      },
+      {
+        "sku": "PKG-001",
+        "qty": 326,
+        "unit_price": 2.2
+      }
+    ],
+    "total": 3196.7,
+    "vendor_snapshot": {
+      "name": "Summit Packaging Works",
+      "tax_id": "TX-100332",
+      "bank_account": "FAKE-BANK-0006-2422"
+    }
+  },
+  {
+    "invoice_number": "INV-0033",
+    "vendor_id": "V01",
+    "po_number": "PO-0157",
+    "date": "2025-12-24",
+    "lines": [
+      {
+        "sku": "OFF-001",
+        "qty": 333,
+        "unit_price": 24.5
+      },
+      {
+        "sku": "OFF-003",
+        "qty": 299,
+        "unit_price": 6.4
+      }
+    ],
+    "total": 10072.1,
+    "vendor_snapshot": {
+      "name": "Harbor Paper & Office Co.",
+      "tax_id": "TX-100247",
+      "bank_account": "FAKE-BANK-0001-2237"
+    }
+  },
+  {
+    "invoice_number": "INV-0031",
+    "vendor_id": "V04",
+    "po_number": "PO-0130",
+    "date": "2025-12-29",
+    "lines": [
+      {
+        "sku": "PRT-002",
+        "qty": 497,
+        "unit_price": 118.5
+      },
+      {
+        "sku": "PRT-003",
+        "qty": 283,
+        "unit_price": 205
+      },
+      {
+        "sku": "PRT-001",
+        "qty": 110,
+        "unit_price": 42
+      }
+    ],
+    "total": 121529.5,
+    "vendor_snapshot": {
+      "name": "Ironpeak Industrial Parts",
+      "tax_id": "TX-100298",
+      "bank_account": "FAKE-BANK-0004-2348"
+    }
+  },
+  {
+    "invoice_number": "INV-0024",
+    "vendor_id": "V03",
+    "po_number": "PO-0139",
+    "date": "2026-01-02",
+    "lines": [
+      {
+        "sku": "CLN-002",
+        "qty": 475,
+        "unit_price": 27.4
+      }
+    ],
+    "total": 13015,
+    "vendor_snapshot": {
+      "name": "BrightWash Cleaning Supplies",
+      "tax_id": "TX-100281",
+      "bank_account": "FAKE-BANK-0003-2311"
+    }
+  },
+  {
+    "invoice_number": "INV-0007",
+    "vendor_id": "V10",
+    "po_number": "PO-0902",
+    "date": "2026-01-06",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty": 337,
+        "unit_price": 31
+      },
+      {
+        "sku": "PKG-004",
+        "qty": 490,
+        "unit_price": 14.25
+      }
+    ],
+    "total": 17429.5,
+    "vendor_snapshot": {
+      "name": "Redwood Logistics Supplies",
+      "tax_id": "TX-100400",
+      "bank_account": "FAKE-BANK-0010-2570"
+    }
+  },
+  {
+    "invoice_number": "INV-0014",
+    "vendor_id": "V01",
+    "po_number": "PO-0513",
+    "date": "2026-01-06",
+    "lines": [
+      {
+        "sku": "OFF-003",
+        "qty": 31,
+        "unit_price": 6.4
+      }
+    ],
+    "total": 198.4,
+    "vendor_snapshot": {
+      "name": "Harbor Paper & Office Co.",
+      "tax_id": "TX-100247",
+      "bank_account": "FAKE-BANK-0001-2237"
+    }
+  },
+  {
+    "invoice_number": "INV-0019",
+    "vendor_id": "V07",
+    "po_number": "PO-0449",
+    "date": "2026-01-06",
+    "lines": [
+      {
+        "sku": "CLN-001",
+        "qty": 53,
+        "unit_price": 11.8
+      },
+      {
+        "sku": "CLN-004",
+        "qty": 120,
+        "unit_price": 5.35
+      },
+      {
+        "sku": "CLN-003",
+        "qty": 461,
+        "unit_price": 8.95
+      }
+    ],
+    "total": 5393.35,
+    "vendor_snapshot": {
+      "name": "Greenleaf Facility Care",
+      "tax_id": "TX-100349",
+      "bank_account": "FAKE-BANK-0007-2459"
+    }
+  },
+  {
+    "invoice_number": "INV-0027",
+    "vendor_id": "V01",
+    "po_number": "PO-0270",
+    "date": "2026-01-07",
+    "lines": [
+      {
+        "sku": "OFF-001",
+        "qty": 71,
+        "unit_price": 24.5
+      }
+    ],
+    "total": 1739.5,
+    "vendor_snapshot": {
+      "name": "Harbor Paper & Office Co.",
+      "tax_id": "TX-100247",
+      "bank_account": "FAKE-BANK-0001-2237"
+    }
+  },
+  {
+    "invoice_number": "INV-0029",
+    "vendor_id": "V01",
+    "po_number": "PO-0958",
+    "date": "2026-01-08",
+    "lines": [
+      {
+        "sku": "OFF-001",
+        "qty": 121,
+        "unit_price": 24.5
+      },
+      {
+        "sku": "OFF-002",
+        "qty": 76,
+        "unit_price": 9.75
+      },
+      {
+        "sku": "OFF-003",
+        "qty": 15,
+        "unit_price": 6.4
+      }
+    ],
+    "total": 3801.5,
+    "vendor_snapshot": {
+      "name": "Harbor Paper & Office Co.",
+      "tax_id": "TX-100247",
+      "bank_account": "FAKE-BANK-0001-2237"
+    }
+  },
+  {
+    "invoice_number": "INV-0011",
+    "vendor_id": "V06",
+    "po_number": "PO-0909",
+    "date": "2026-01-09",
+    "lines": [
+      {
+        "sku": "PKG-004",
+        "qty": 290,
+        "unit_price": 14.25
+      }
+    ],
+    "total": 4132.5,
+    "vendor_snapshot": {
+      "name": "Summit Packaging Works",
+      "tax_id": "TX-100332",
+      "bank_account": "FAKE-BANK-0006-2422"
+    }
+  },
+  {
+    "invoice_number": "INV-0012",
+    "vendor_id": "V06",
+    "po_number": "PO-0629",
+    "date": "2026-01-09",
+    "lines": [
+      {
+        "sku": "PKG-001",
+        "qty": 227,
+        "unit_price": 2.2
+      },
+      {
+        "sku": "PKG-003",
+        "qty": 319,
+        "unit_price": 12.6
+      },
+      {
+        "sku": "PKG-004",
+        "qty": 233,
+        "unit_price": 14.25
+      }
+    ],
+    "total": 7839.05,
+    "vendor_snapshot": {
+      "name": "Summit Packaging Works",
+      "tax_id": "TX-100332",
+      "bank_account": "FAKE-BANK-0006-2422"
+    }
+  },
+  {
+    "invoice_number": "INV-0005",
+    "vendor_id": "V07",
+    "po_number": "PO-0473",
+    "date": "2026-01-14",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty": 427,
+        "unit_price": 5.35
+      },
+      {
+        "sku": "CLN-003",
+        "qty": 294,
+        "unit_price": 8.95
+      }
+    ],
+    "total": 4915.75,
+    "vendor_snapshot": {
+      "name": "Greenleaf Facility Care",
+      "tax_id": "TX-100349",
+      "bank_account": "FAKE-BANK-0007-2459"
+    }
+  },
+  {
+    "invoice_number": "INV-0023",
+    "vendor_id": "V05",
+    "po_number": "PO-0362",
+    "date": "2026-01-14",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty": 225,
+        "unit_price": 9.75
+      },
+      {
+        "sku": "OFF-004",
+        "qty": 181,
+        "unit_price": 18.9
+      },
+      {
+        "sku": "OFF-003",
+        "qty": 377,
+        "unit_price": 6.4
+      }
+    ],
+    "total": 8027.45,
+    "vendor_snapshot": {
+      "name": "Meadowbrook Office Essentials",
+      "tax_id": "TX-100315",
+      "bank_account": "FAKE-BANK-0005-2385"
+    }
+  },
+  {
+    "invoice_number": "INV-0017",
+    "vendor_id": "V02",
+    "po_number": "PO-0911",
+    "date": "2026-01-15",
+    "lines": [
+      {
+        "sku": "PKG-001",
+        "qty": 208,
+        "unit_price": 2.2
+      },
+      {
+        "sku": "PKG-004",
+        "qty": 194,
+        "unit_price": 14.25
+      },
+      {
+        "sku": "PKG-002",
+        "qty": 89,
+        "unit_price": 31
+      }
+    ],
+    "total": 5981.1,
+    "vendor_snapshot": {
+      "name": "Crestline Packaging Ltd.",
+      "tax_id": "TX-100264",
+      "bank_account": "FAKE-BANK-0002-2274"
+    }
+  },
+  {
+    "invoice_number": "INV-0018",
+    "vendor_id": "V02",
+    "po_number": "PO-0978",
+    "date": "2026-01-18",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty": 266,
+        "unit_price": 31
+      },
+      {
+        "sku": "PKG-004",
+        "qty": 303,
+        "unit_price": 14.25
+      }
+    ],
+    "total": 12563.75,
+    "vendor_snapshot": {
+      "name": "Crestline Packaging Ltd.",
+      "tax_id": "TX-100264",
+      "bank_account": "FAKE-BANK-0002-2274"
+    }
+  },
+  {
+    "invoice_number": "INV-0022",
+    "vendor_id": "V01",
+    "po_number": "PO-0789",
+    "date": "2026-01-18",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty": 176,
+        "unit_price": 9.75
+      }
+    ],
+    "total": 1716,
+    "vendor_snapshot": {
+      "name": "Harbor Paper & Office Co.",
+      "tax_id": "TX-100247",
+      "bank_account": "FAKE-BANK-0001-2237"
+    }
+  },
+  {
+    "invoice_number": "INV-0030",
+    "vendor_id": "V07",
+    "po_number": "PO-0303",
+    "date": "2026-01-18",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty": 399,
+        "unit_price": 5.35
+      },
+      {
+        "sku": "CLN-003",
+        "qty": 17,
+        "unit_price": 8.95
+      },
+      {
+        "sku": "CLN-001",
+        "qty": 426,
+        "unit_price": 11.8
+      }
+    ],
+    "total": 7313.6,
+    "vendor_snapshot": {
+      "name": "Greenleaf Facility Care",
+      "tax_id": "TX-100349",
+      "bank_account": "FAKE-BANK-0007-2459"
+    }
+  },
+  {
+    "invoice_number": "INV-0004",
+    "vendor_id": "V01",
+    "po_number": "PO-1050",
+    "date": "2026-01-20",
+    "lines": [
+      {
+        "sku": "OFF-003",
+        "qty": 321,
+        "unit_price": 6.4
+      },
+      {
+        "sku": "OFF-001",
+        "qty": 10,
+        "unit_price": 24.5
+      },
+      {
+        "sku": "OFF-002",
+        "qty": 209,
+        "unit_price": 9.75
+      }
+    ],
+    "total": 4337.15,
+    "vendor_snapshot": {
+      "name": "Harbor Paper & Office Co.",
+      "tax_id": "TX-100247",
+      "bank_account": "FAKE-BANK-0001-2237"
+    }
+  },
+  {
+    "invoice_number": "INV-0008",
+    "vendor_id": "V04",
+    "po_number": "PO-0984",
+    "date": "2026-01-20",
+    "lines": [
+      {
+        "sku": "PRT-001",
+        "qty": 124,
+        "unit_price": 42
+      },
+      {
+        "sku": "PRT-002",
+        "qty": 84,
+        "unit_price": 118.5
+      },
+      {
+        "sku": "PRT-003",
+        "qty": 167,
+        "unit_price": 205
+      }
+    ],
+    "total": 49397,
+    "vendor_snapshot": {
+      "name": "Ironpeak Industrial Parts",
+      "tax_id": "TX-100298",
+      "bank_account": "FAKE-BANK-0004-2348"
+    }
+  },
+  {
+    "invoice_number": "INV-0001",
+    "vendor_id": "V01",
+    "po_number": "PO-1011",
+    "date": "2026-01-22",
+    "lines": [
+      {
+        "sku": "OFF-003",
+        "qty": 196,
+        "unit_price": 6.4
+      },
+      {
+        "sku": "OFF-001",
+        "qty": 359,
+        "unit_price": 24.5
+      }
+    ],
+    "total": 10049.9,
+    "vendor_snapshot": {
+      "name": "Harbor Paper & Office Co.",
+      "tax_id": "TX-100247",
+      "bank_account": "FAKE-BANK-0001-2237"
+    }
+  },
+  {
+    "invoice_number": "INV-0015",
+    "vendor_id": "V02",
+    "po_number": "PO-0654",
+    "date": "2026-01-22",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty": 177,
+        "unit_price": 31
+      },
+      {
+        "sku": "PKG-004",
+        "qty": 181,
+        "unit_price": 14.25
+      }
+    ],
+    "total": 8066.25,
+    "vendor_snapshot": {
+      "name": "Crestline Packaging Ltd.",
+      "tax_id": "TX-100264",
+      "bank_account": "FAKE-BANK-0002-2274"
+    }
+  },
+  {
+    "invoice_number": "INV-0016",
+    "vendor_id": "V09",
+    "po_number": "PO-0957",
+    "date": "2026-01-22",
+    "lines": [
+      {
+        "sku": "OFF-003",
+        "qty": 444,
+        "unit_price": 6.4
+      },
+      {
+        "sku": "OFF-004",
+        "qty": 431,
+        "unit_price": 18.9
+      }
+    ],
+    "total": 10987.5,
+    "vendor_snapshot": {
+      "name": "Lakeside Stationery House",
+      "tax_id": "TX-100383",
+      "bank_account": "FAKE-BANK-0009-2533"
+    }
+  },
+  {
+    "invoice_number": "INV-0025",
+    "vendor_id": "V06",
+    "po_number": "PO-0974",
+    "date": "2026-01-23",
+    "lines": [
+      {
+        "sku": "PKG-004",
+        "qty": 103,
+        "unit_price": 14.25
+      },
+      {
+        "sku": "PKG-003",
+        "qty": 423,
+        "unit_price": 12.6
+      },
+      {
+        "sku": "PKG-001",
+        "qty": 117,
+        "unit_price": 2.2
+      }
+    ],
+    "total": 7054.95,
+    "vendor_snapshot": {
+      "name": "Summit Packaging Works",
+      "tax_id": "TX-100332",
+      "bank_account": "FAKE-BANK-0006-2422"
+    }
+  },
+  {
+    "invoice_number": "INV-0021",
+    "vendor_id": "V03",
+    "po_number": "PO-0299",
+    "date": "2026-01-25",
+    "lines": [
+      {
+        "sku": "CLN-001",
+        "qty": 290,
+        "unit_price": 11.8
+      },
+      {
+        "sku": "CLN-004",
+        "qty": 210,
+        "unit_price": 5.35
+      },
+      {
+        "sku": "CLN-002",
+        "qty": 499,
+        "unit_price": 27.4
+      }
+    ],
+    "total": 18218.1,
+    "vendor_snapshot": {
+      "name": "BrightWash Cleaning Supplies",
+      "tax_id": "TX-100281",
+      "bank_account": "FAKE-BANK-0003-2311"
+    }
+  },
+  {
+    "invoice_number": "INV-0026",
+    "vendor_id": "V05",
+    "po_number": "PO-0533",
+    "date": "2026-01-27",
+    "lines": [
+      {
+        "sku": "OFF-003",
+        "qty": 197,
+        "unit_price": 6.4
+      }
+    ],
+    "total": 1260.8,
+    "vendor_snapshot": {
+      "name": "Meadowbrook Office Essentials",
+      "tax_id": "TX-100315",
+      "bank_account": "FAKE-BANK-0005-2385"
+    }
+  },
+  {
+    "invoice_number": "INV-0013",
+    "vendor_id": "V07",
+    "po_number": "PO-0443",
+    "date": "2026-02-01",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty": 358,
+        "unit_price": 5.35
+      }
+    ],
+    "total": 1915.3,
+    "vendor_snapshot": {
+      "name": "Greenleaf Facility Care",
+      "tax_id": "TX-100349",
+      "bank_account": "FAKE-BANK-0007-2459"
+    }
+  },
+  {
+    "invoice_number": "INV-0010",
+    "vendor_id": "V06",
+    "po_number": "PO-0664",
+    "date": "2026-02-02",
+    "lines": [
+      {
+        "sku": "PKG-004",
+        "qty": 473,
+        "unit_price": 14.25
+      }
+    ],
+    "total": 6740.25,
+    "vendor_snapshot": {
+      "name": "Summit Packaging Works",
+      "tax_id": "TX-100332",
+      "bank_account": "FAKE-BANK-0006-2422"
+    }
+  },
+  {
+    "invoice_number": "INV-0009",
+    "vendor_id": "V10",
+    "po_number": "PO-0951",
+    "date": "2026-02-03",
+    "lines": [
+      {
+        "sku": "CLN-002",
+        "qty": 133,
+        "unit_price": 27.4
+      },
+      {
+        "sku": "PKG-004",
+        "qty": 482,
+        "unit_price": 14.25
+      },
+      {
+        "sku": "PKG-003",
+        "qty": 119,
+        "unit_price": 12.6
+      }
+    ],
+    "total": 12012.1,
+    "vendor_snapshot": {
+      "name": "Redwood Logistics Supplies",
+      "tax_id": "TX-100400",
+      "bank_account": "FAKE-BANK-0010-2570"
+    }
+  },
+  {
+    "invoice_number": "INV-0006",
+    "vendor_id": "V05",
+    "po_number": "PO-0759",
+    "date": "2026-02-04",
+    "lines": [
+      {
+        "sku": "OFF-004",
+        "qty": 357,
+        "unit_price": 18.9
+      }
+    ],
+    "total": 6747.3,
+    "vendor_snapshot": {
+      "name": "Meadowbrook Office Essentials",
+      "tax_id": "TX-100315",
+      "bank_account": "FAKE-BANK-0005-2385"
+    }
+  },
+  {
+    "invoice_number": "INV-0032",
+    "vendor_id": "V01",
+    "po_number": "PO-0424",
+    "date": "2026-02-04",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty": 476,
+        "unit_price": 9.75
+      },
+      {
+        "sku": "OFF-001",
+        "qty": 387,
+        "unit_price": 24.5
+      },
+      {
+        "sku": "OFF-003",
+        "qty": 82,
+        "unit_price": 6.4
+      }
+    ],
+    "total": 14647.3,
+    "vendor_snapshot": {
+      "name": "Harbor Paper & Office Co.",
+      "tax_id": "TX-100247",
+      "bank_account": "FAKE-BANK-0001-2237"
+    }
+  },
+  {
+    "invoice_number": "INV-0003",
+    "vendor_id": "V04",
+    "po_number": "PO-1018",
+    "date": "2026-02-06",
+    "lines": [
+      {
+        "sku": "PRT-002",
+        "qty": 141,
+        "unit_price": 125.06
+      },
+      {
+        "sku": "PRT-003",
+        "qty": 270,
+        "unit_price": 205
+      }
+    ],
+    "total": 72983.46,
+    "vendor_snapshot": {
+      "name": "Ironpeak Industrial Parts",
+      "tax_id": "TX-100298",
+      "bank_account": "FAKE-BANK-0004-2348"
+    }
+  },
+  {
+    "invoice_number": "INV-0028",
+    "vendor_id": "V08",
+    "po_number": "PO-0840",
+    "date": "2026-02-10",
+    "lines": [
+      {
+        "sku": "PRT-001",
+        "qty": 130,
+        "unit_price": 42
+      },
+      {
+        "sku": "PRT-002",
+        "qty": 356,
+        "unit_price": 118.5
+      },
+      {
+        "sku": "PRT-003",
+        "qty": 259,
+        "unit_price": 205
+      }
+    ],
+    "total": 100741,
+    "vendor_snapshot": {
+      "name": "Vanguard Mechanical Supply",
+      "tax_id": "TX-100366",
+      "bank_account": "FAKE-BANK-0008-2496"
+    }
+  },
+  {
+    "invoice_number": "INV-0034",
+    "vendor_id": "V07",
+    "po_number": "PO-0944",
+    "date": "2026-02-10",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty": 120,
+        "unit_price": 5.35
+      },
+      {
+        "sku": "CLN-001",
+        "qty": 218,
+        "unit_price": 11.8
+      },
+      {
+        "sku": "CLN-003",
+        "qty": 60,
+        "unit_price": 8.95
+      }
+    ],
+    "total": 3751.4,
+    "vendor_snapshot": {
+      "name": "Greenleaf Facility Care",
+      "tax_id": "TX-100349",
+      "bank_account": "FAKE-BANK-0007-2459"
+    }
+  },
+  {
+    "invoice_number": "INV-2027",
+    "vendor_id": "V05",
+    "po_number": "PO-1027",
+    "date": "2026-02-20",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty": 31,
+        "unit_price": 9.75
+      },
+      {
+        "sku": "OFF-004",
+        "qty": 108,
+        "unit_price": 18.9
+      }
+    ],
+    "total": 2343.45,
+    "vendor_snapshot": {
+      "name": "Meadowbrook Office Essentials",
+      "tax_id": "TX-100315",
+      "bank_account": "FAKE-BANK-0005-2385"
+    }
+  },
+  {
+    "invoice_number": "INV-0002",
+    "vendor_id": "V07",
+    "po_number": "PO-1015",
+    "date": "2026-02-21",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty": 189,
+        "unit_price": 5.35
+      }
+    ],
+    "total": 1011.15,
+    "vendor_snapshot": {
+      "name": "Greenleaf Facility Care",
+      "tax_id": "TX-100349",
+      "bank_account": "FAKE-BANK-0007-2459"
+    }
+  },
+  {
+    "invoice_number": "INV-2019",
+    "vendor_id": "V10",
+    "po_number": "PO-1019",
+    "date": "2026-02-23",
+    "lines": [
+      {
+        "sku": "PKG-003",
+        "qty": 58,
+        "unit_price": 12.6
+      },
+      {
+        "sku": "CLN-002",
+        "qty": 413,
+        "unit_price": 27.4
+      }
+    ],
+    "total": 12047,
+    "vendor_snapshot": {
+      "name": "Redwood Logistics Supplies",
+      "tax_id": "TX-100400",
+      "bank_account": "FAKE-BANK-0010-2570"
+    }
+  },
+  {
+    "invoice_number": "INV-2038",
+    "vendor_id": "V01",
+    "po_number": "PO-1038",
+    "date": "2026-02-24",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty": 133,
+        "unit_price": 9.75
+      },
+      {
+        "sku": "OFF-001",
+        "qty": 257,
+        "unit_price": 24.5
+      }
+    ],
+    "total": 7593.25,
+    "vendor_snapshot": {
+      "name": "Harbor Paper & Office Co.",
+      "tax_id": "TX-100247",
+      "bank_account": "FAKE-BANK-0001-2237"
+    }
+  },
+  {
+    "invoice_number": "INV-2043",
+    "vendor_id": "V07",
+    "po_number": "PO-1043",
+    "date": "2026-02-24",
+    "lines": [
+      {
+        "sku": "CLN-001",
+        "qty": 408,
+        "unit_price": 11.8
+      },
+      {
+        "sku": "CLN-003",
+        "qty": 480,
+        "unit_price": 8.95
+      },
+      {
+        "sku": "CLN-004",
+        "qty": 408,
+        "unit_price": 5.35
+      }
+    ],
+    "total": 11293.2,
+    "vendor_snapshot": {
+      "name": "Greenleaf Facility Care",
+      "tax_id": "TX-100349",
+      "bank_account": "FAKE-BANK-0007-2459"
+    }
+  }
+]

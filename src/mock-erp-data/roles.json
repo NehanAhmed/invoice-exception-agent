@@ -1,0 +1,22 @@
+[
+  {
+    "role": "buyer",
+    "name": "Dana Whitfield",
+    "email": "dana.whitfield@acme-demo.example"
+  },
+  {
+    "role": "warehouse",
+    "name": "Marcus Oyelaran",
+    "email": "marcus.oyelaran@acme-demo.example"
+  },
+  {
+    "role": "vendor_data_owner",
+    "name": "Lena Brandt",
+    "email": "lena.brandt@acme-demo.example"
+  },
+  {
+    "role": "ap_clerk",
+    "name": "Priyanka Rao",
+    "email": "priyanka.rao@acme-demo.example"
+  }
+]

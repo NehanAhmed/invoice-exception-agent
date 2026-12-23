@@ -1,0 +1,892 @@
+[
+  {
+    "po_number": "PO-1001",
+    "vendor_id": "V03",
+    "date": "2026-02-02",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty": 465,
+        "unit_price": 5.35
+      },
+      {
+        "sku": "CLN-003",
+        "qty": 53,
+        "unit_price": 8.95
+      },
+      {
+        "sku": "CLN-002",
+        "qty": 473,
+        "unit_price": 27.4
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1002",
+    "vendor_id": "V01",
+    "date": "2026-01-21",
+    "lines": [
+      {
+        "sku": "OFF-003",
+        "qty": 451,
+        "unit_price": 6.4
+      },
+      {
+        "sku": "OFF-001",
+        "qty": 48,
+        "unit_price": 24.5
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1003",
+    "vendor_id": "V02",
+    "date": "2026-01-27",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty": 286,
+        "unit_price": 31
+      },
+      {
+        "sku": "PKG-001",
+        "qty": 459,
+        "unit_price": 2.2
+      },
+      {
+        "sku": "PKG-004",
+        "qty": 223,
+        "unit_price": 14.25
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1004",
+    "vendor_id": "V05",
+    "date": "2026-02-07",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty": 447,
+        "unit_price": 9.75
+      },
+      {
+        "sku": "OFF-003",
+        "qty": 222,
+        "unit_price": 6.4
+      },
+      {
+        "sku": "OFF-004",
+        "qty": 277,
+        "unit_price": 18.9
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1005",
+    "vendor_id": "V10",
+    "date": "2026-02-12",
+    "lines": [
+      {
+        "sku": "CLN-002",
+        "qty": 487,
+        "unit_price": 27.4
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1006",
+    "vendor_id": "V04",
+    "date": "2026-02-14",
+    "lines": [
+      {
+        "sku": "PRT-003",
+        "qty": 170,
+        "unit_price": 205
+      },
+      {
+        "sku": "PRT-002",
+        "qty": 399,
+        "unit_price": 118.5
+      },
+      {
+        "sku": "PRT-001",
+        "qty": 202,
+        "unit_price": 42
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1007",
+    "vendor_id": "V08",
+    "date": "2026-02-12",
+    "lines": [
+      {
+        "sku": "PRT-001",
+        "qty": 112,
+        "unit_price": 42
+      },
+      {
+        "sku": "PRT-003",
+        "qty": 306,
+        "unit_price": 205
+      },
+      {
+        "sku": "PRT-002",
+        "qty": 250,
+        "unit_price": 118.5
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1008",
+    "vendor_id": "V01",
+    "date": "2026-02-12",
+    "lines": [
+      {
+        "sku": "OFF-003",
+        "qty": 495,
+        "unit_price": 6.4
+      },
+      {
+        "sku": "OFF-002",
+        "qty": 90,
+        "unit_price": 9.75
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1009",
+    "vendor_id": "V04",
+    "date": "2026-02-06",
+    "lines": [
+      {
+        "sku": "PRT-003",
+        "qty": 205,
+        "unit_price": 205
+      },
+      {
+        "sku": "PRT-001",
+        "qty": 175,
+        "unit_price": 42
+      },
+      {
+        "sku": "PRT-002",
+        "qty": 449,
+        "unit_price": 118.5
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1010",
+    "vendor_id": "V03",
+    "date": "2026-02-07",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty": 118,
+        "unit_price": 5.35
+      },
+      {
+        "sku": "CLN-003",
+        "qty": 93,
+        "unit_price": 8.95
+      },
+      {
+        "sku": "CLN-001",
+        "qty": 351,
+        "unit_price": 11.8
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1011",
+    "vendor_id": "V01",
+    "date": "2026-01-13",
+    "lines": [
+      {
+        "sku": "OFF-003",
+        "qty": 196,
+        "unit_price": 6.4
+      },
+      {
+        "sku": "OFF-001",
+        "qty": 359,
+        "unit_price": 24.5
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1012",
+    "vendor_id": "V09",
+    "date": "2026-01-17",
+    "lines": [
+      {
+        "sku": "OFF-001",
+        "qty": 231,
+        "unit_price": 24.5
+      },
+      {
+        "sku": "OFF-004",
+        "qty": 81,
+        "unit_price": 18.9
+      },
+      {
+        "sku": "OFF-003",
+        "qty": 313,
+        "unit_price": 6.4
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1013",
+    "vendor_id": "V08",
+    "date": "2026-01-23",
+    "lines": [
+      {
+        "sku": "PRT-002",
+        "qty": 258,
+        "unit_price": 118.5
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1014",
+    "vendor_id": "V09",
+    "date": "2026-01-14",
+    "lines": [
+      {
+        "sku": "OFF-001",
+        "qty": 304,
+        "unit_price": 24.5
+      },
+      {
+        "sku": "OFF-004",
+        "qty": 182,
+        "unit_price": 18.9
+      },
+      {
+        "sku": "OFF-003",
+        "qty": 229,
+        "unit_price": 6.4
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1015",
+    "vendor_id": "V07",
+    "date": "2026-02-19",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty": 189,
+        "unit_price": 5.35
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1016",
+    "vendor_id": "V10",
+    "date": "2026-02-14",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty": 144,
+        "unit_price": 31
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1017",
+    "vendor_id": "V05",
+    "date": "2026-01-29",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty": 395,
+        "unit_price": 9.75
+      },
+      {
+        "sku": "OFF-004",
+        "qty": 106,
+        "unit_price": 18.9
+      },
+      {
+        "sku": "OFF-003",
+        "qty": 337,
+        "unit_price": 6.4
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1018",
+    "vendor_id": "V04",
+    "date": "2026-01-28",
+    "lines": [
+      {
+        "sku": "PRT-002",
+        "qty": 141,
+        "unit_price": 118.5
+      },
+      {
+        "sku": "PRT-003",
+        "qty": 270,
+        "unit_price": 205
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1019",
+    "vendor_id": "V10",
+    "date": "2026-02-17",
+    "lines": [
+      {
+        "sku": "PKG-003",
+        "qty": 58,
+        "unit_price": 12.6
+      },
+      {
+        "sku": "CLN-002",
+        "qty": 413,
+        "unit_price": 27.4
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1020",
+    "vendor_id": "V08",
+    "date": "2026-01-28",
+    "lines": [
+      {
+        "sku": "PRT-003",
+        "qty": 378,
+        "unit_price": 205
+      },
+      {
+        "sku": "PRT-001",
+        "qty": 334,
+        "unit_price": 42
+      },
+      {
+        "sku": "PRT-002",
+        "qty": 401,
+        "unit_price": 118.5
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1021",
+    "vendor_id": "V02",
+    "date": "2026-01-23",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty": 340,
+        "unit_price": 31
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1022",
+    "vendor_id": "V03",
+    "date": "2026-01-15",
+    "lines": [
+      {
+        "sku": "CLN-003",
+        "qty": 477,
+        "unit_price": 8.95
+      },
+      {
+        "sku": "CLN-001",
+        "qty": 140,
+        "unit_price": 11.8
+      },
+      {
+        "sku": "CLN-002",
+        "qty": 264,
+        "unit_price": 27.4
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1023",
+    "vendor_id": "V08",
+    "date": "2026-01-10",
+    "lines": [
+      {
+        "sku": "PRT-001",
+        "qty": 278,
+        "unit_price": 42
+      },
+      {
+        "sku": "PRT-003",
+        "qty": 484,
+        "unit_price": 205
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1024",
+    "vendor_id": "V09",
+    "date": "2026-02-03",
+    "lines": [
+      {
+        "sku": "OFF-001",
+        "qty": 442,
+        "unit_price": 24.5
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1025",
+    "vendor_id": "V09",
+    "date": "2026-01-31",
+    "lines": [
+      {
+        "sku": "OFF-001",
+        "qty": 84,
+        "unit_price": 24.5
+      },
+      {
+        "sku": "OFF-004",
+        "qty": 144,
+        "unit_price": 18.9
+      },
+      {
+        "sku": "OFF-003",
+        "qty": 480,
+        "unit_price": 6.4
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1026",
+    "vendor_id": "V08",
+    "date": "2026-02-17",
+    "lines": [
+      {
+        "sku": "PRT-002",
+        "qty": 453,
+        "unit_price": 118.5
+      },
+      {
+        "sku": "PRT-001",
+        "qty": 277,
+        "unit_price": 42
+      },
+      {
+        "sku": "PRT-003",
+        "qty": 241,
+        "unit_price": 205
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1027",
+    "vendor_id": "V05",
+    "date": "2026-02-15",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty": 31,
+        "unit_price": 9.75
+      },
+      {
+        "sku": "OFF-004",
+        "qty": 92,
+        "unit_price": 18.9
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1028",
+    "vendor_id": "V07",
+    "date": "2026-02-08",
+    "lines": [
+      {
+        "sku": "CLN-003",
+        "qty": 353,
+        "unit_price": 8.95
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1029",
+    "vendor_id": "V04",
+    "date": "2026-02-08",
+    "lines": [
+      {
+        "sku": "PRT-003",
+        "qty": 245,
+        "unit_price": 205
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1030",
+    "vendor_id": "V06",
+    "date": "2026-01-22",
+    "lines": [
+      {
+        "sku": "PKG-001",
+        "qty": 393,
+        "unit_price": 2.2
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1031",
+    "vendor_id": "V01",
+    "date": "2026-01-10",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty": 122,
+        "unit_price": 9.75
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1032",
+    "vendor_id": "V01",
+    "date": "2026-01-30",
+    "lines": [
+      {
+        "sku": "OFF-001",
+        "qty": 110,
+        "unit_price": 24.5
+      },
+      {
+        "sku": "OFF-002",
+        "qty": 395,
+        "unit_price": 9.75
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1033",
+    "vendor_id": "V08",
+    "date": "2026-02-14",
+    "lines": [
+      {
+        "sku": "PRT-001",
+        "qty": 252,
+        "unit_price": 42
+      },
+      {
+        "sku": "PRT-003",
+        "qty": 477,
+        "unit_price": 205
+      },
+      {
+        "sku": "PRT-002",
+        "qty": 96,
+        "unit_price": 118.5
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1034",
+    "vendor_id": "V03",
+    "date": "2026-01-29",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty": 110,
+        "unit_price": 5.35
+      },
+      {
+        "sku": "CLN-003",
+        "qty": 462,
+        "unit_price": 8.95
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1035",
+    "vendor_id": "V06",
+    "date": "2026-01-19",
+    "lines": [
+      {
+        "sku": "PKG-003",
+        "qty": 359,
+        "unit_price": 12.6
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1036",
+    "vendor_id": "V07",
+    "date": "2026-02-11",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty": 52,
+        "unit_price": 5.35
+      },
+      {
+        "sku": "CLN-001",
+        "qty": 76,
+        "unit_price": 11.8
+      },
+      {
+        "sku": "CLN-003",
+        "qty": 498,
+        "unit_price": 8.95
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1037",
+    "vendor_id": "V07",
+    "date": "2026-01-19",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty": 180,
+        "unit_price": 5.35
+      },
+      {
+        "sku": "CLN-003",
+        "qty": 110,
+        "unit_price": 8.95
+      },
+      {
+        "sku": "CLN-001",
+        "qty": 264,
+        "unit_price": 11.8
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1038",
+    "vendor_id": "V01",
+    "date": "2026-02-18",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty": 133,
+        "unit_price": 9.75
+      },
+      {
+        "sku": "OFF-001",
+        "qty": 257,
+        "unit_price": 24.5
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1039",
+    "vendor_id": "V10",
+    "date": "2026-01-28",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty": 298,
+        "unit_price": 31
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1040",
+    "vendor_id": "V05",
+    "date": "2026-02-04",
+    "lines": [
+      {
+        "sku": "OFF-004",
+        "qty": 11,
+        "unit_price": 18.9
+      },
+      {
+        "sku": "OFF-002",
+        "qty": 349,
+        "unit_price": 9.75
+      },
+      {
+        "sku": "OFF-003",
+        "qty": 99,
+        "unit_price": 6.4
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1041",
+    "vendor_id": "V10",
+    "date": "2026-01-20",
+    "lines": [
+      {
+        "sku": "PKG-004",
+        "qty": 227,
+        "unit_price": 14.25
+      },
+      {
+        "sku": "CLN-002",
+        "qty": 239,
+        "unit_price": 27.4
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1042",
+    "vendor_id": "V09",
+    "date": "2026-01-23",
+    "lines": [
+      {
+        "sku": "OFF-004",
+        "qty": 36,
+        "unit_price": 18.9
+      },
+      {
+        "sku": "OFF-001",
+        "qty": 264,
+        "unit_price": 24.5
+      },
+      {
+        "sku": "OFF-003",
+        "qty": 240,
+        "unit_price": 6.4
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1043",
+    "vendor_id": "V07",
+    "date": "2026-02-13",
+    "lines": [
+      {
+        "sku": "CLN-001",
+        "qty": 408,
+        "unit_price": 11.8
+      },
+      {
+        "sku": "CLN-003",
+        "qty": 480,
+        "unit_price": 8.95
+      },
+      {
+        "sku": "CLN-004",
+        "qty": 408,
+        "unit_price": 5.35
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1044",
+    "vendor_id": "V01",
+    "date": "2026-02-01",
+    "lines": [
+      {
+        "sku": "OFF-001",
+        "qty": 391,
+        "unit_price": 24.5
+      },
+      {
+        "sku": "OFF-003",
+        "qty": 170,
+        "unit_price": 6.4
+      },
+      {
+        "sku": "OFF-002",
+        "qty": 422,
+        "unit_price": 9.75
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1045",
+    "vendor_id": "V04",
+    "date": "2026-01-25",
+    "lines": [
+      {
+        "sku": "PRT-002",
+        "qty": 127,
+        "unit_price": 118.5
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1046",
+    "vendor_id": "V10",
+    "date": "2026-01-15",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty": 345,
+        "unit_price": 31
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1047",
+    "vendor_id": "V04",
+    "date": "2026-01-29",
+    "lines": [
+      {
+        "sku": "PRT-001",
+        "qty": 238,
+        "unit_price": 42
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1048",
+    "vendor_id": "V01",
+    "date": "2026-02-03",
+    "lines": [
+      {
+        "sku": "OFF-001",
+        "qty": 302,
+        "unit_price": 24.5
+      },
+      {
+        "sku": "OFF-003",
+        "qty": 419,
+        "unit_price": 6.4
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1049",
+    "vendor_id": "V06",
+    "date": "2026-02-16",
+    "lines": [
+      {
+        "sku": "PKG-001",
+        "qty": 388,
+        "unit_price": 2.2
+      },
+      {
+        "sku": "PKG-004",
+        "qty": 10,
+        "unit_price": 14.25
+      },
+      {
+        "sku": "PKG-003",
+        "qty": 39,
+        "unit_price": 12.6
+      }
+    ]
+  },
+  {
+    "po_number": "PO-1050",
+    "vendor_id": "V01",
+    "date": "2026-01-17",
+    "lines": [
+      {
+        "sku": "OFF-003",
+        "qty": 321,
+        "unit_price": 6.4
+      },
+      {
+        "sku": "OFF-001",
+        "qty": 10,
+        "unit_price": 24.5
+      },
+      {
+        "sku": "OFF-002",
+        "qty": 209,
+        "unit_price": 9.75
+      }
+    ]
+  }
+]

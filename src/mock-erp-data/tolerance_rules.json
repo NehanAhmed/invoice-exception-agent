@@ -1,0 +1,6 @@
+{
+  "price_tolerance_pct": 2,
+  "quantity_tolerance": 0,
+  "duplicate_window_days": 30,
+  "bank_detail_change_always_escalates": true
+}
