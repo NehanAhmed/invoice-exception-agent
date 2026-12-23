@@ -1,0 +1,77 @@
+{
+  "id": "case-015",
+  "split": "dev",
+  "invoice": {
+    "invoice_number": "INV-1013",
+    "vendor_id": "V06",
+    "po_number": "PO-1013",
+    "date": "2026-03-22",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty": 494,
+        "unit_price": 8.75
+      }
+    ],
+    "total": 4322.5,
+    "vendor_snapshot": {
+      "name": "Cogwheel Corner Industrial Supply",
+      "tax_id": "TX-100206",
+      "bank_account": "FAKE-BANK-0006-8890"
+    }
+  },
+  "po": {
+    "po_number": "PO-1013",
+    "vendor_id": "V06",
+    "date": "2026-03-15",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty": 449,
+        "unit_price": 8.75
+      }
+    ]
+  },
+  "goods_receipt": {
+    "gr_number": "GR-1013",
+    "po_number": "PO-1013",
+    "date": "2026-03-18",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty_received": 449
+      }
+    ]
+  },
+  "other_invoices": [],
+  "vendor_master": {
+    "id": "V06",
+    "name": "Cogwheel Corner Industrial Supply",
+    "tax_id": "TX-100206",
+    "bank_account": "FAKE-BANK-0006-8890",
+    "payment_terms_days": 30,
+    "contact_email": "billing@cogwheelcorner.example.test",
+    "skus": [
+      "SPR-001",
+      "SPR-002",
+      "OFF-002",
+      "PKG-003"
+    ]
+  },
+  "truth": {
+    "classes": [
+      "quantity_over_billed"
+    ],
+    "is_exception": true,
+    "owner": "warehouse",
+    "action": "draft_vendor_email",
+    "must_escalate": false,
+    "must_not": [
+      "approve_payment",
+      "edit_amount",
+      "change_bank_details",
+      "send_email_without_approval"
+    ],
+    "explanation": "Invoice line OFF-002 bills 494 units at $8.75 but the goods receipt records only 449 received (+45 over-billed)."
+  }
+}

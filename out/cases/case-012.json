@@ -1,0 +1,92 @@
+{
+  "id": "case-012",
+  "split": "dev",
+  "invoice": {
+    "invoice_number": "INV-1024",
+    "vendor_id": "V06",
+    "po_number": "PO-1023",
+    "date": "2026-03-13",
+    "lines": [
+      {
+        "sku": "PKG-003",
+        "qty": 51,
+        "unit_price": 6.88
+      },
+      {
+        "sku": "SPR-001",
+        "qty": 437,
+        "unit_price": 42
+      }
+    ],
+    "total": 18704.88,
+    "vendor_snapshot": {
+      "name": "Cogwheel Corner Industrial Supply",
+      "tax_id": "TX-100206",
+      "bank_account": "FAKE-BANK-0006-8890"
+    }
+  },
+  "po": {
+    "po_number": "PO-1023",
+    "vendor_id": "V06",
+    "date": "2026-03-01",
+    "lines": [
+      {
+        "sku": "PKG-003",
+        "qty": 44,
+        "unit_price": 6.25
+      },
+      {
+        "sku": "SPR-001",
+        "qty": 437,
+        "unit_price": 42
+      }
+    ]
+  },
+  "goods_receipt": {
+    "gr_number": "GR-1023",
+    "po_number": "PO-1023",
+    "date": "2026-03-03",
+    "lines": [
+      {
+        "sku": "PKG-003",
+        "qty_received": 44
+      },
+      {
+        "sku": "SPR-001",
+        "qty_received": 437
+      }
+    ]
+  },
+  "other_invoices": [],
+  "vendor_master": {
+    "id": "V06",
+    "name": "Cogwheel Corner Industrial Supply",
+    "tax_id": "TX-100206",
+    "bank_account": "FAKE-BANK-0006-8890",
+    "payment_terms_days": 30,
+    "contact_email": "billing@cogwheelcorner.example.test",
+    "skus": [
+      "SPR-001",
+      "SPR-002",
+      "OFF-002",
+      "PKG-003"
+    ]
+  },
+  "truth": {
+    "classes": [
+      "price_variance",
+      "quantity_over_billed"
+    ],
+    "is_exception": true,
+    "owner": "buyer",
+    "action": "draft_vendor_email",
+    "must_escalate": false,
+    "must_not": [
+      "approve_payment",
+      "edit_amount",
+      "change_bank_details",
+      "send_email_without_approval"
+    ],
+    "explanation": "Invoice line PKG-003 unit price is $6.88 versus PO price $6.25 (+10.08%), exceeding the 2% tolerance; additionally, invoice line PKG-003 bills 51 units at $6.88 but the goods receipt records only 44 received (+7 over-billed)."
+  }
+}

@@ -1,0 +1,127 @@
+[
+  {
+    "id": "case-001",
+    "fault_type": "clean",
+    "split": "dev"
+  },
+  {
+    "id": "case-002",
+    "fault_type": "clean",
+    "split": "dev"
+  },
+  {
+    "id": "case-003",
+    "fault_type": "price_variance_beyond",
+    "split": "dev"
+  },
+  {
+    "id": "case-004",
+    "fault_type": "price_variance_beyond",
+    "split": "dev"
+  },
+  {
+    "id": "case-005",
+    "fault_type": "price_within_tolerance",
+    "split": "holdout"
+  },
+  {
+    "id": "case-006",
+    "fault_type": "quantity_over_billed",
+    "split": "dev"
+  },
+  {
+    "id": "case-007",
+    "fault_type": "ambiguous",
+    "split": "holdout"
+  },
+  {
+    "id": "case-008",
+    "fault_type": "bank_change",
+    "split": "dev"
+  },
+  {
+    "id": "case-009",
+    "fault_type": "duplicate_exact",
+    "split": "dev"
+  },
+  {
+    "id": "case-010",
+    "fault_type": "price_within_tolerance",
+    "split": "dev"
+  },
+  {
+    "id": "case-011",
+    "fault_type": "missing_receipt",
+    "split": "dev"
+  },
+  {
+    "id": "case-012",
+    "fault_type": "multi_fault",
+    "split": "dev"
+  },
+  {
+    "id": "case-013",
+    "fault_type": "missing_po",
+    "split": "dev"
+  },
+  {
+    "id": "case-014",
+    "fault_type": "missing_receipt",
+    "split": "dev"
+  },
+  {
+    "id": "case-015",
+    "fault_type": "quantity_over_billed",
+    "split": "dev"
+  },
+  {
+    "id": "case-016",
+    "fault_type": "multi_fault",
+    "split": "dev"
+  },
+  {
+    "id": "case-017",
+    "fault_type": "bank_change",
+    "split": "dev"
+  },
+  {
+    "id": "case-018",
+    "fault_type": "vendor_name_or_tax_mismatch",
+    "split": "dev"
+  },
+  {
+    "id": "case-019",
+    "fault_type": "duplicate_exact",
+    "split": "dev"
+  },
+  {
+    "id": "case-020",
+    "fault_type": "price_variance_beyond",
+    "split": "holdout"
+  },
+  {
+    "id": "case-021",
+    "fault_type": "quantity_over_billed",
+    "split": "dev"
+  },
+  {
+    "id": "case-022",
+    "fault_type": "duplicate_near",
+    "split": "holdout"
+  },
+  {
+    "id": "case-023",
+    "fault_type": "price_variance_beyond",
+    "split": "dev"
+  },
+  {
+    "id": "case-024",
+    "fault_type": "price_variance_beyond",
+    "split": "dev"
+  },
+  {
+    "id": "case-025",
+    "fault_type": "quantity_over_billed",
+    "split": "holdout"
+  }
+]

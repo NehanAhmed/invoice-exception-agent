@@ -1,0 +1,188 @@
+{
+  "company": {
+    "name": "Moonloom Fictional Goods LLC",
+    "currency": "USD"
+  },
+  "vendors": [
+    {
+      "id": "V01",
+      "name": "Fable & Finch Office Supply Co.",
+      "tax_id": "TX-100201",
+      "bank_account": "FAKE-BANK-0001-2233",
+      "payment_terms_days": 30,
+      "contact_email": "ap@fablefinch.example.test",
+      "skus": ["OFF-001", "OFF-002", "PKG-002"]
+    },
+    {
+      "id": "V02",
+      "name": "Paper Moose Packaging Ltd.",
+      "tax_id": "TX-100202",
+      "bank_account": "FAKE-BANK-0002-4417",
+      "payment_terms_days": 30,
+      "contact_email": "ap@papermoose.example.test",
+      "skus": ["PKG-001", "PKG-002", "PKG-003", "OFF-001"]
+    },
+    {
+      "id": "V03",
+      "name": "Bright Broom Cleaning Works",
+      "tax_id": "TX-100203",
+      "bank_account": "FAKE-BANK-0003-5521",
+      "payment_terms_days": 30,
+      "contact_email": "invoices@brightbroom.example.test",
+      "skus": ["CLN-001", "CLN-002", "CLN-003", "OFF-002"]
+    },
+    {
+      "id": "V04",
+      "name": "Tidy Tide Janitorial Supply",
+      "tax_id": "TX-100204",
+      "bank_account": "FAKE-BANK-0004-6678",
+      "payment_terms_days": 45,
+      "contact_email": "remit@tidytide.example.test",
+      "skus": ["CLN-001", "CLN-002", "CLN-003"]
+    },
+    {
+      "id": "V05",
+      "name": "Gear & Grommet Spare Parts",
+      "tax_id": "TX-100205",
+      "bank_account": "FAKE-BANK-0005-7789",
+      "payment_terms_days": 30,
+      "contact_email": "ap@gearandgrommet.example.test",
+      "skus": ["SPR-001", "SPR-002", "PKG-001", "CLN-003"]
+    },
+    {
+      "id": "V06",
+      "name": "Cogwheel Corner Industrial Supply",
+      "tax_id": "TX-100206",
+      "bank_account": "FAKE-BANK-0006-8890",
+      "payment_terms_days": 30,
+      "contact_email": "billing@cogwheelcorner.example.test",
+      "skus": ["SPR-001", "SPR-002", "OFF-002", "PKG-003"]
+    },
+    {
+      "id": "V07",
+      "name": "Harborlight General Merchants",
+      "tax_id": "TX-100207",
+      "bank_account": "FAKE-BANK-0007-9901",
+      "payment_terms_days": 30,
+      "contact_email": "invoices@harborlight.example.test",
+      "skus": ["OFF-001", "OFF-002", "PKG-001", "PKG-002", "CLN-001"]
+    },
+    {
+      "id": "V08",
+      "name": "Cedar Box & Crate Co.",
+      "tax_id": "TX-100208",
+      "bank_account": "FAKE-BANK-0008-1023",
+      "payment_terms_days": 15,
+      "contact_email": "orders@cedarbox.example.test",
+      "skus": ["PKG-001", "PKG-002", "PKG-003"]
+    },
+    {
+      "id": "V09",
+      "name": "Polished Pebble Facilities Supply",
+      "tax_id": "TX-100209",
+      "bank_account": "FAKE-BANK-0009-2145",
+      "payment_terms_days": 45,
+      "contact_email": "ap@polishedpebble.example.test",
+      "skus": ["CLN-001", "CLN-002", "CLN-003", "SPR-002"]
+    },
+    {
+      "id": "V10",
+      "name": "Wrench & Willow Maintenance Mart",
+      "tax_id": "TX-100210",
+      "bank_account": "FAKE-BANK-0010-3267",
+      "payment_terms_days": 30,
+      "contact_email": "billing@wrenchwillow.example.test",
+      "skus": ["SPR-001", "SPR-002", "OFF-001", "PKG-003", "CLN-002"]
+    }
+  ],
+  "items": [
+    {
+      "sku": "OFF-001",
+      "name": "Recycled Kraft Notebook, A5",
+      "unit": "each",
+      "contract_price": 4.50
+    },
+    {
+      "sku": "OFF-002",
+      "name": "Blue Gel Pens, 12-Pack",
+      "unit": "box",
+      "contract_price": 8.75
+    },
+    {
+      "sku": "PKG-001",
+      "name": "Corrugated Shipping Box, Medium",
+      "unit": "box",
+      "contract_price": 18.50
+    },
+    {
+      "sku": "PKG-002",
+      "name": "Padded Kraft Mailer, Small",
+      "unit": "box",
+      "contract_price": 12.00
+    },
+    {
+      "sku": "PKG-003",
+      "name": "Biodegradable Packing Peanuts",
+      "unit": "kg",
+      "contract_price": 6.25
+    },
+    {
+      "sku": "CLN-001",
+      "name": "Citrus Multi-Surface Cleaner",
+      "unit": "each",
+      "contract_price": 7.40
+    },
+    {
+      "sku": "CLN-002",
+      "name": "Microfiber Cleaning Cloths, 10-Pack",
+      "unit": "box",
+      "contract_price": 14.95
+    },
+    {
+      "sku": "CLN-003",
+      "name": "Nitrile Gloves, Powder-Free, 100-Pack",
+      "unit": "box",
+      "contract_price": 16.80
+    },
+    {
+      "sku": "SPR-001",
+      "name": "Conveyor Roller Bearing",
+      "unit": "each",
+      "contract_price": 42.00
+    },
+    {
+      "sku": "SPR-002",
+      "name": "Industrial Caster Wheel, 4-Inch",
+      "unit": "each",
+      "contract_price": 19.75
+    }
+  ],
+  "roles": [
+    {
+      "role": "buyer",
+      "name": "Zelda Quillfeather",
+      "email": "zelda.quillfeather@moonloom.example.test"
+    },
+    {
+      "role": "warehouse",
+      "name": "Bramble Thistlewood",
+      "email": "bramble.thistlewood@moonloom.example.test"
+    },
+    {
+      "role": "vendor_data_owner",
+      "name": "Juniper Moonwick",
+      "email": "juniper.moonwick@moonloom.example.test"
+    },
+    {
+      "role": "ap_clerk",
+      "name": "Peregrine Fable",
+      "email": "peregrine.fable@moonloom.example.test"
+    }
+  ],
+  "tolerance_rules": {
+    "price_tolerance_pct": 2,
+    "quantity_tolerance": 0,
+    "duplicate_window_days": 30,
+    "bank_detail_change_always_escalates": true
+  }
+}

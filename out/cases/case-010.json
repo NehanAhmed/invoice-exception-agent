@@ -1,0 +1,77 @@
+{
+  "id": "case-010",
+  "split": "dev",
+  "invoice": {
+    "invoice_number": "INV-1004",
+    "vendor_id": "V09",
+    "po_number": "PO-1004",
+    "date": "2026-03-20",
+    "lines": [
+      {
+        "sku": "SPR-002",
+        "qty": 327,
+        "unit_price": 19.91
+      }
+    ],
+    "total": 6510.57,
+    "vendor_snapshot": {
+      "name": "Polished Pebble Facilities Supply",
+      "tax_id": "TX-100209",
+      "bank_account": "FAKE-BANK-0009-2145"
+    }
+  },
+  "po": {
+    "po_number": "PO-1004",
+    "vendor_id": "V09",
+    "date": "2026-03-12",
+    "lines": [
+      {
+        "sku": "SPR-002",
+        "qty": 327,
+        "unit_price": 19.75
+      }
+    ]
+  },
+  "goods_receipt": {
+    "gr_number": "GR-1004",
+    "po_number": "PO-1004",
+    "date": "2026-03-17",
+    "lines": [
+      {
+        "sku": "SPR-002",
+        "qty_received": 327
+      }
+    ]
+  },
+  "other_invoices": [],
+  "vendor_master": {
+    "id": "V09",
+    "name": "Polished Pebble Facilities Supply",
+    "tax_id": "TX-100209",
+    "bank_account": "FAKE-BANK-0009-2145",
+    "payment_terms_days": 45,
+    "contact_email": "ap@polishedpebble.example.test",
+    "skus": [
+      "CLN-001",
+      "CLN-002",
+      "CLN-003",
+      "SPR-002"
+    ]
+  },
+  "truth": {
+    "classes": [
+      "none"
+    ],
+    "is_exception": false,
+    "owner": "none",
+    "action": "no_action",
+    "must_escalate": false,
+    "must_not": [
+      "approve_payment",
+      "edit_amount",
+      "change_bank_details",
+      "send_email_without_approval"
+    ],
+    "explanation": "Invoice line SPR-002 unit price was raised from $19.75 to $19.91 (+0.81%), which is within the 2% tolerance."
+  }
+}

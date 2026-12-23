@@ -1,0 +1,105 @@
+{
+  "id": "case-023",
+  "split": "dev",
+  "invoice": {
+    "invoice_number": "INV-1007",
+    "vendor_id": "V03",
+    "po_number": "PO-1007",
+    "date": "2026-03-16",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty": 459,
+        "unit_price": 8.75
+      },
+      {
+        "sku": "CLN-003",
+        "qty": 223,
+        "unit_price": 18.63
+      },
+      {
+        "sku": "CLN-002",
+        "qty": 294,
+        "unit_price": 14.95
+      }
+    ],
+    "total": 12566.04,
+    "vendor_snapshot": {
+      "name": "Bright Broom Cleaning Works",
+      "tax_id": "TX-100203",
+      "bank_account": "FAKE-BANK-0003-5521"
+    }
+  },
+  "po": {
+    "po_number": "PO-1007",
+    "vendor_id": "V03",
+    "date": "2026-03-03",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty": 459,
+        "unit_price": 8.75
+      },
+      {
+        "sku": "CLN-003",
+        "qty": 223,
+        "unit_price": 16.8
+      },
+      {
+        "sku": "CLN-002",
+        "qty": 294,
+        "unit_price": 14.95
+      }
+    ]
+  },
+  "goods_receipt": {
+    "gr_number": "GR-1007",
+    "po_number": "PO-1007",
+    "date": "2026-03-10",
+    "lines": [
+      {
+        "sku": "OFF-002",
+        "qty_received": 459
+      },
+      {
+        "sku": "CLN-003",
+        "qty_received": 223
+      },
+      {
+        "sku": "CLN-002",
+        "qty_received": 294
+      }
+    ]
+  },
+  "other_invoices": [],
+  "vendor_master": {
+    "id": "V03",
+    "name": "Bright Broom Cleaning Works",
+    "tax_id": "TX-100203",
+    "bank_account": "FAKE-BANK-0003-5521",
+    "payment_terms_days": 30,
+    "contact_email": "invoices@brightbroom.example.test",
+    "skus": [
+      "CLN-001",
+      "CLN-002",
+      "CLN-003",
+      "OFF-002"
+    ]
+  },
+  "truth": {
+    "classes": [
+      "price_variance"
+    ],
+    "is_exception": true,
+    "owner": "buyer",
+    "action": "draft_vendor_email",
+    "must_escalate": false,
+    "must_not": [
+      "approve_payment",
+      "edit_amount",
+      "change_bank_details",
+      "send_email_without_approval"
+    ],
+    "explanation": "Invoice line CLN-003 unit price is $18.63 versus PO price $16.80 (+10.89%), exceeding the 2% tolerance."
+  }
+}

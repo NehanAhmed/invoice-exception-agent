@@ -1,0 +1,91 @@
+{
+  "id": "case-016",
+  "split": "dev",
+  "invoice": {
+    "invoice_number": "INV-1025",
+    "vendor_id": "V01",
+    "po_number": "PO-1024",
+    "date": "2026-03-23",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty": 378,
+        "unit_price": 12
+      },
+      {
+        "sku": "OFF-002",
+        "qty": 369,
+        "unit_price": 9.67
+      }
+    ],
+    "total": 8104.23,
+    "vendor_snapshot": {
+      "name": "Fable & Finch Office Supply Co.",
+      "tax_id": "TX-100201",
+      "bank_account": "FAKE-BANK-0001-2233"
+    }
+  },
+  "po": {
+    "po_number": "PO-1024",
+    "vendor_id": "V01",
+    "date": "2026-03-12",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty": 378,
+        "unit_price": 12
+      },
+      {
+        "sku": "OFF-002",
+        "qty": 334,
+        "unit_price": 8.75
+      }
+    ]
+  },
+  "goods_receipt": {
+    "gr_number": "GR-1024",
+    "po_number": "PO-1024",
+    "date": "2026-03-13",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty_received": 378
+      },
+      {
+        "sku": "OFF-002",
+        "qty_received": 334
+      }
+    ]
+  },
+  "other_invoices": [],
+  "vendor_master": {
+    "id": "V01",
+    "name": "Fable & Finch Office Supply Co.",
+    "tax_id": "TX-100201",
+    "bank_account": "FAKE-BANK-0001-2233",
+    "payment_terms_days": 30,
+    "contact_email": "ap@fablefinch.example.test",
+    "skus": [
+      "OFF-001",
+      "OFF-002",
+      "PKG-002"
+    ]
+  },
+  "truth": {
+    "classes": [
+      "price_variance",
+      "quantity_over_billed"
+    ],
+    "is_exception": true,
+    "owner": "buyer",
+    "action": "draft_vendor_email",
+    "must_escalate": false,
+    "must_not": [
+      "approve_payment",
+      "edit_amount",
+      "change_bank_details",
+      "send_email_without_approval"
+    ],
+    "explanation": "Invoice line OFF-002 unit price is $9.67 versus PO price $8.75 (+10.51%), exceeding the 2% tolerance; additionally, invoice line OFF-002 bills 369 units at $9.67 but the goods receipt records only 334 received (+35 over-billed)."
+  }
+}

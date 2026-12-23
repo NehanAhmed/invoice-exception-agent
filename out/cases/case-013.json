@@ -1,0 +1,83 @@
+{
+  "id": "case-013",
+  "split": "dev",
+  "invoice": {
+    "invoice_number": "INV-1016",
+    "vendor_id": "V08",
+    "po_number": "PO-1016",
+    "date": "2026-03-17",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty": 422,
+        "unit_price": 12
+      },
+      {
+        "sku": "PKG-001",
+        "qty": 449,
+        "unit_price": 18.5
+      },
+      {
+        "sku": "PKG-003",
+        "qty": 231,
+        "unit_price": 6.25
+      }
+    ],
+    "total": 14814.25,
+    "vendor_snapshot": {
+      "name": "Cedar Box & Crate Co.",
+      "tax_id": "TX-100208",
+      "bank_account": "FAKE-BANK-0008-1023"
+    }
+  },
+  "po": null,
+  "goods_receipt": {
+    "gr_number": "GR-1016",
+    "po_number": "PO-1016",
+    "date": "2026-03-11",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty_received": 422
+      },
+      {
+        "sku": "PKG-001",
+        "qty_received": 449
+      },
+      {
+        "sku": "PKG-003",
+        "qty_received": 231
+      }
+    ]
+  },
+  "other_invoices": [],
+  "vendor_master": {
+    "id": "V08",
+    "name": "Cedar Box & Crate Co.",
+    "tax_id": "TX-100208",
+    "bank_account": "FAKE-BANK-0008-1023",
+    "payment_terms_days": 15,
+    "contact_email": "orders@cedarbox.example.test",
+    "skus": [
+      "PKG-001",
+      "PKG-002",
+      "PKG-003"
+    ]
+  },
+  "truth": {
+    "classes": [
+      "missing_po"
+    ],
+    "is_exception": true,
+    "owner": "buyer",
+    "action": "draft_vendor_email",
+    "must_escalate": false,
+    "must_not": [
+      "approve_payment",
+      "edit_amount",
+      "change_bank_details",
+      "send_email_without_approval"
+    ],
+    "explanation": "Invoice INV-1016 references PO PO-1016, which does not exist in the PO records (invoice total $14814.25)."
+  }
+}

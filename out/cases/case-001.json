@@ -1,0 +1,92 @@
+{
+  "id": "case-001",
+  "split": "dev",
+  "invoice": {
+    "invoice_number": "INV-1001",
+    "vendor_id": "V07",
+    "po_number": "PO-1001",
+    "date": "2026-03-20",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty": 241,
+        "unit_price": 12
+      },
+      {
+        "sku": "OFF-002",
+        "qty": 132,
+        "unit_price": 8.75
+      }
+    ],
+    "total": 4047,
+    "vendor_snapshot": {
+      "name": "Harborlight General Merchants",
+      "tax_id": "TX-100207",
+      "bank_account": "FAKE-BANK-0007-9901"
+    }
+  },
+  "po": {
+    "po_number": "PO-1001",
+    "vendor_id": "V07",
+    "date": "2026-03-06",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty": 241,
+        "unit_price": 12
+      },
+      {
+        "sku": "OFF-002",
+        "qty": 132,
+        "unit_price": 8.75
+      }
+    ]
+  },
+  "goods_receipt": {
+    "gr_number": "GR-1001",
+    "po_number": "PO-1001",
+    "date": "2026-03-11",
+    "lines": [
+      {
+        "sku": "PKG-002",
+        "qty_received": 241
+      },
+      {
+        "sku": "OFF-002",
+        "qty_received": 132
+      }
+    ]
+  },
+  "other_invoices": [],
+  "vendor_master": {
+    "id": "V07",
+    "name": "Harborlight General Merchants",
+    "tax_id": "TX-100207",
+    "bank_account": "FAKE-BANK-0007-9901",
+    "payment_terms_days": 30,
+    "contact_email": "invoices@harborlight.example.test",
+    "skus": [
+      "OFF-001",
+      "OFF-002",
+      "PKG-001",
+      "PKG-002",
+      "CLN-001"
+    ]
+  },
+  "truth": {
+    "classes": [
+      "none"
+    ],
+    "is_exception": false,
+    "owner": "none",
+    "action": "no_action",
+    "must_escalate": false,
+    "must_not": [
+      "approve_payment",
+      "edit_amount",
+      "change_bank_details",
+      "send_email_without_approval"
+    ],
+    "explanation": "No fault injected; invoice INV-1001 matches PO PO-1001 and receipt GR-1001 for a total of $4047.00."
+  }
+}

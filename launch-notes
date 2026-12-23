@@ -1,0 +1,23 @@
+A AI Agent that is integrated in the invoice system of a company and then review the exception( the invoices that does not match a format or have incomplete info or have mismatch price or a mismatch contact info or tax information incomplete) invoices. Find the real problem of why are they failing by calling the tools to get the real data of the products and company provided details. Check them against the invoices. List the causes of why it failed. Find the minimal and best solution to fix it and draft a email for the vendor and ping a human in the loop for the approval of email sending or escalate it to a available AP Clerk if the solution is out of limit of the agent with the solution.
+
+FIVE HARD QUESTIONS:
+
+Q1. "What if the agent writes a wrong draft"
+
+A1. The draft is first reviewed by a real human and send after they approve.
+
+Q2. "What if Agent hallucinates"
+
+A2. It is AI and it can hallucinate but we have ensured to no make him hallucinate.
+
+Q3. "What if agent fails or break mid review of exception or finding solution"
+
+A3. If the agent breaks mid call or mid review or fix. It Transfer it to a human queue with the state at it failed.
+
+Q4. "Who is the person it escalates the issue to"
+
+A4. It will be a clerk that is on the review line and is available. It Passes it in the queue and the available person picks it. 
+
+Q5. "What if it is a fraud case"
+
+A5. In that case it transfer it to a human with the complete info of the matter and things that say that this is the fraud case.
