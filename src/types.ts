@@ -172,10 +172,7 @@ export interface Erp {
   getPo: () => PurchaseOrder | null;
   getGr: () => GoodsReceipt | null;
   getVendor: () => Vendor;
-  getTruth: () => Truth;
   getOtherInvoices: () => Invoice[];
-  getSplit: () => Split;
-  getId: () => string;
 }
 
 export interface Diagnosis {

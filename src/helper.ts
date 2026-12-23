@@ -51,8 +51,6 @@ export function makeErp(c: CaseFile) {
         getGr: () => c.goods_receipt,
         getVendor: () => c.vendor_master,
         getOtherInvoices: () => c.other_invoices,
-        getSplit: () => c.split,
-        getId: () => c.id,
     };
 }
 
