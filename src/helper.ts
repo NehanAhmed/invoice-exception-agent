@@ -398,7 +398,6 @@ const resolveOutcome = (
 
 export function diagnose(
     c: safeErp,
-    tolPct: number,
     rules: Partial<ToleranceRules> = {},
 ): Diagnosis {
     const inv = c.getInvoice();
@@ -408,11 +407,11 @@ export function diagnose(
 
     const quantityTolerance = rules.quantity_tolerance ?? 0;
     const duplicateWindowDays = rules.duplicate_window_days ?? 30;
-
+    const priceTolerancePct = rules.price_tolerance_pct ?? 2;
     const findings: Findings[] = [
         ...checkMissingPo(inv, po),
         ...checkMissingReceipt(inv, po, gr),
-        ...comparePrice(inv, po, tolPct),
+        ...comparePrice(inv, po, priceTolerancePct),
         ...compareQuantity(inv, po, quantityTolerance),
         ...(gr && po && gr.po_number === po.po_number ? compareReceivedQuantity(inv, gr) : []),
         ...checkDuplicates(inv, c.getOtherInvoices(), duplicateWindowDays),

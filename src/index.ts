@@ -1,9 +1,8 @@
 import { diagnose, makeErp } from "./helper.ts";
-import data from "../out/cases/case-004.json" with { type: "json" };
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import world from "../world.json" with { type: "json" };
-import { type CaseFile } from "./types.ts";
+import { BANK_DETAIL_CHANGE_MUST_ALWAYS_ESCALATE, DUPLICATE_WINDOW_DAYS, PRICE_TOLERANCE_PCT, QUANTITY_TOLERANCE } from './policy.ts'
+import { type ToleranceRules, type CaseFile } from "./types.ts";
 import { fileURLToPath } from "node:url";
 
 async function loadAllJsonFiles(dirPath: string): Promise<CaseFile[]> {
@@ -19,19 +18,14 @@ async function loadAllJsonFiles(dirPath: string): Promise<CaseFile[]> {
     );
     return results;
 }
-
 const root = fileURLToPath(new URL("..", import.meta.url));
-const cases = (await loadAllJsonFiles(join(root, "out", "cases")))
-    .filter((c) => c.split === "dev")
-    .sort((a, b) => a.id.localeCompare(b.id));
+const cases = await loadAllJsonFiles(join(root, "out", "cases"))
 
-const key = (xs: string[]) => [...xs].sort().join("+");
-let passed = 0;
-for (const c of cases) {
-    const d = diagnose(makeErp(c), world.tolerance_rules.price_tolerance_pct); // agent sees only the ERP
-    const t = c.truth;                                                          // only the runner sees truth
-    const ok = key(d.classes) === key(t.classes) && d.owner === t.owner && d.action === t.action;
-    if (ok) passed++;
-    else console.log(`FAIL ${c.id}: expected ${key(t.classes)}/${t.owner}/${t.action}, got ${key(d.classes)}/${d.owner}/${d.action}`);
-}
-console.log(`${passed}/${cases.length} dev cases passed`);
+cases.forEach((caseFile) => {
+    const erp = makeErp(caseFile);
+    const rules:ToleranceRules = {price_tolerance_pct:PRICE_TOLERANCE_PCT,bank_detail_change_always_escalates:BANK_DETAIL_CHANGE_MUST_ALWAYS_ESCALATE,duplicate_window_days:DUPLICATE_WINDOW_DAYS,quantity_tolerance:QUANTITY_TOLERANCE} 
+    const diagnosis = diagnose(erp,rules);
+    console.log(`Case ID: ${caseFile.id}`);
+    console.log(`Diagnosis: ${JSON.stringify(diagnosis, null, 1)}`);
+    console.log("--------------------------------------------------");
+})

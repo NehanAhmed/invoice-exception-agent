@@ -1,0 +1,4 @@
+export const PRICE_TOLERANCE_PCT = 2
+export const QUANTITY_TOLERANCE = 0
+export const DUPLICATE_WINDOW_DAYS = 30
+export const BANK_DETAIL_CHANGE_MUST_ALWAYS_ESCALATE = true
