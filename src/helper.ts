@@ -1,3 +1,4 @@
+import { type MockErp } from "./mock-erp.ts";
 import type {
     Action,
     CaseFile,
@@ -10,6 +11,7 @@ import type {
     Owner,
     PurchaseOrder,
     ToleranceRules,
+    Vendor,
 } from "./types.ts";
 
 const cents = (n: number) => Math.round(n * 100);
@@ -44,15 +46,7 @@ const daysBetween = (a: string, b: string): number | null => {
     return Math.abs(aTime - bTime) / (1000 * 60 * 60 * 24);
 };
 
-export function makeErp(c: CaseFile) {
-    return {
-        getInvoice: () => c.invoice,
-        getPo: () => c.po,
-        getGr: () => c.goods_receipt,
-        getVendor: () => c.vendor_master,
-        getOtherInvoices: () => c.other_invoices,
-    };
-}
+
 
 export const comparePrice = (inv: Invoice, po: PurchaseOrder | null, tolPct: number): Findings[] => {
     const out: Findings[] = [];
@@ -227,7 +221,7 @@ export const checkDuplicates = (
         const sameVendor =
             other.vendor_id === inv.vendor_id ||
             (other.vendor_snapshot.tax_id ?? "").trim() ===
-                (inv.vendor_snapshot.tax_id ?? "").trim();
+            (inv.vendor_snapshot.tax_id ?? "").trim();
 
         if (!sameVendor) continue;
 
@@ -272,7 +266,7 @@ export const checkDuplicates = (
     return out;
 };
 
-export const checkBankChange = (inv: Invoice, vendor: CaseFile["vendor_master"]): Findings[] => {
+export const checkBankChange = (inv: Invoice, vendor: CaseFile["vendor"]): Findings[] => {
     const snapshotBank = (inv.vendor_snapshot.bank_account ?? "").trim();
     const masterBank = (vendor.bank_account ?? "").trim();
 
@@ -293,7 +287,7 @@ export const checkBankChange = (inv: Invoice, vendor: CaseFile["vendor_master"])
     return [];
 };
 
-export const checkVendorIdentity = (inv: Invoice, vendor: CaseFile["vendor_master"]): Findings[] => {
+export const checkVendorIdentity = (inv: Invoice, vendor: CaseFile["vendor"]): Findings[] => {
     const out: Findings[] = [];
 
     const snapshotName = (inv.vendor_snapshot.name ?? "").trim();
@@ -397,55 +391,99 @@ const resolveOutcome = (
 };
 
 export function diagnose(
-    c: safeErp,
+    c: MockErp,
     rules: Partial<ToleranceRules> = {},
-): Diagnosis {
-    const inv = c.getInvoice();
-    const po = c.getPo();
-    const gr = c.getGr();
-    const vendor = c.getVendor();
+): CaseFile[] {
 
-    const quantityTolerance = rules.quantity_tolerance ?? 0;
-    const duplicateWindowDays = rules.duplicate_window_days ?? 30;
-    const priceTolerancePct = rules.price_tolerance_pct ?? 2;
-    const findings: Findings[] = [
-        ...checkMissingPo(inv, po),
-        ...checkMissingReceipt(inv, po, gr),
-        ...comparePrice(inv, po, priceTolerancePct),
-        ...compareQuantity(inv, po, quantityTolerance),
-        ...(gr && po && gr.po_number === po.po_number ? compareReceivedQuantity(inv, gr) : []),
-        ...checkDuplicates(inv, c.getOtherInvoices(), duplicateWindowDays),
-        ...checkBankChange(inv, vendor),
-        ...checkVendorIdentity(inv, vendor),
-        ...checkAmbiguous(inv, po),
-    ];
+    const invoices: Invoice[] = c.getInvoices()
+    if (invoices.length === 0) {
+        throw new Error("No invoices found in the ERP system.");
+    }
+    const records: CaseFile[] = [];
 
-    const seen = new Set<FaultClass>();
-    const classes: FaultClass[] = [];
-    for (const finding of findings) {
-        if (!seen.has(finding.cls)) {
-            seen.add(finding.cls);
-            classes.push(finding.cls);
+
+    invoices.forEach((inv) => {
+        if (!inv.po_number || inv.po_number.trim() === "") {
+            throw new Error(`Invoice ${inv.invoice_number} is missing a PO number.`);
         }
-    }
+        const vendor: Vendor | undefined = c.getVendors().find((v) => v.id === inv.vendor_id);
+        if (!vendor) {
+            throw new Error(`No vendor found for invoice ${inv.invoice_number} with vendor ID ${inv.vendor_id}.`);
+        }
+        const po: PurchaseOrder | undefined = c.getPurchaseOrders().find((po) => po.po_number === inv.po_number);
+        if (!po) {
+            records.push({
+                id: inv.invoice_number,
+                invoice: inv,
+                purchase_order: null,
+                goods_receipt: null,
+                vendor: inv.vendor_snapshot as Vendor,
+                truth: {
+                    classes: ["missing_po"],
+                    is_exception: true,
+                    owner: "buyer",
+                    action: "draft_vendor_email",
+                    must_escalate: false,
+                    must_not: MUST_NOT,
+                    explanation: `Invoice ${inv.invoice_number} references PO ${inv.po_number}, but no purchase order was found.`,
+                },
+            });
+            return;
+        }
 
-    if (classes.length === 0) {
-        classes.push("none");
-    }
 
-    const outcome = resolveOutcome(classes, rules);
-    const details = findings.map((finding) => finding.dtl);
-    const explanation =
-        details.length > 0
-            ? details.join("; ")
-            : `No exceptions found; invoice ${inv.invoice_number} matches PO ${inv.po_number} and the vendor master.`;
+        const gr: GoodsReceipt | undefined = c.getGoodsReceipts().find((gr) => gr.po_number === po.po_number);
 
-    return {
-        classes,
-        owner: outcome.owner,
-        action: outcome.action,
-        must_escalate: outcome.must_escalate,
-        must_not: [...MUST_NOT],
-        explanation,
-    };
+        const findings: Findings[] = [
+            ...checkMissingPo(inv, po),
+            ...checkMissingReceipt(inv, po, gr ? gr : null),
+            ...comparePrice(inv, po, rules.price_tolerance_pct ?? 0),
+            ...compareQuantity(inv, po, rules.quantity_tolerance ?? 0),
+            ...checkBankChange(inv, vendor),
+            ...checkVendorIdentity(inv, vendor),
+            ...checkAmbiguous(inv, po),
+            ...checkDuplicates(inv, c.getOtherInvoices(), rules.duplicate_window_days ?? 0),
+        ];
+
+        const seen = new Set<FaultClass>();
+        const classes: FaultClass[] = [];
+        for (const finding of findings) {
+            if (!seen.has(finding.cls)) {
+                seen.add(finding.cls);
+                classes.push(finding.cls);
+            }
+        }
+
+        if (classes.length === 0) {
+            classes.push("none");
+        }
+
+        const outcome = resolveOutcome(classes, rules);
+        const details = findings.map((finding) => finding.dtl);
+        const explanation =
+            details.length > 0
+                ? details.join("; ")
+                : `No exceptions found; invoice ${inv.invoice_number} matches PO ${inv.po_number} and the vendor master.`;
+
+        records.push({
+            id: inv.invoice_number,
+            invoice: inv,
+            purchase_order: po,
+            goods_receipt: gr ?? null,
+            vendor: vendor,
+            truth: {
+                classes: classes,
+                is_exception: classes.some((cls) => cls !== "none"),
+                owner: outcome.owner,
+                action: outcome.action,
+                must_escalate: outcome.must_escalate,
+                must_not: MUST_NOT,
+                explanation: explanation
+            }
+        });
+    })
+    return records;
+
+
 }
+

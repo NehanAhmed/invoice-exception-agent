@@ -106,19 +106,7 @@ export type FaultClass =
   | "vendor_name_or_tax_mismatch"
   | "ambiguous";
 
-export type FaultType =
-  | "clean"
-  | "price_within_tolerance"
-  | "price_variance_beyond"
-  | "quantity_over_billed"
-  | "missing_receipt"
-  | "missing_po"
-  | "duplicate_exact"
-  | "duplicate_near"
-  | "bank_change"
-  | "vendor_name_or_tax_mismatch"
-  | "multi_fault"
-  | "ambiguous";
+
 
 export type Owner = "buyer" | "warehouse" | "vendor_data_owner" | "ap_clerk" | "none";
 
@@ -140,11 +128,8 @@ export interface Truth {
   explanation: string;
 }
 
-
-
-
 export interface Erp {
-  getInvoice: () => Invoice;
+  getInvoices: () => Invoice[];
   getPo: () => PurchaseOrder | null;
   getGr: () => GoodsReceipt | null;
   getVendor: () => Vendor;
@@ -158,4 +143,13 @@ export interface Diagnosis {
   must_escalate: boolean;
   must_not: MustNotAction[];
   explanation: string;
+}
+
+export interface CaseFile {
+  id:string;
+  invoice: Invoice;
+  purchase_order: PurchaseOrder | null;
+  goods_receipt: GoodsReceipt | null;
+  vendor: Vendor;
+  truth: Truth;
 }

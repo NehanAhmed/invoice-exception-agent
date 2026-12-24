@@ -1,31 +1,31 @@
-import { diagnose, makeErp } from "./helper.ts";
-import { readdir, readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { diagnose } from "./helper.ts";
 import { BANK_DETAIL_CHANGE_MUST_ALWAYS_ESCALATE, DUPLICATE_WINDOW_DAYS, PRICE_TOLERANCE_PCT, QUANTITY_TOLERANCE } from './policy.ts'
-import { type ToleranceRules, type CaseFile } from "./types.ts";
-import { fileURLToPath } from "node:url";
+import { type ToleranceRules } from "./types.ts";
 
-async function loadAllJsonFiles(dirPath: string): Promise<CaseFile[]> {
-    const entries = await readdir(dirPath);
-    const jsonFiles = entries.filter((file) => file.endsWith(".json"));
+import { createERP, type MockErp } from "./mock-erp.ts";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { compareDiagnosesWithAnswerKey, printComparison } from "./compare.ts";
 
-    const results = await Promise.all(
-        jsonFiles.map(async (file) => {
-            const fullPath = join(dirPath, file);
-            const raw = await readFile(fullPath, "utf-8");
-            return JSON.parse(raw) as CaseFile;
-        })
+const loadAnswerKey = () =>
+    JSON.parse(
+        readFileSync(new URL(`../mock-erp-data/answer_key.json`, import.meta.url), "utf-8"),
     );
-    return results;
-}
-const root = fileURLToPath(new URL("..", import.meta.url));
-const cases = await loadAllJsonFiles(join(root, "out", "cases"))
+function main() {
+    const erp: MockErp = createERP();
+    const rules: ToleranceRules = { price_tolerance_pct: PRICE_TOLERANCE_PCT, bank_detail_change_always_escalates: BANK_DETAIL_CHANGE_MUST_ALWAYS_ESCALATE, duplicate_window_days: DUPLICATE_WINDOW_DAYS, quantity_tolerance: QUANTITY_TOLERANCE }
 
-cases.forEach((caseFile) => {
-    const erp = makeErp(caseFile);
-    const rules:ToleranceRules = {price_tolerance_pct:PRICE_TOLERANCE_PCT,bank_detail_change_always_escalates:BANK_DETAIL_CHANGE_MUST_ALWAYS_ESCALATE,duplicate_window_days:DUPLICATE_WINDOW_DAYS,quantity_tolerance:QUANTITY_TOLERANCE} 
-    const diagnosis = diagnose(erp,rules);
-    console.log(`Case ID: ${caseFile.id}`);
-    console.log(`Diagnosis: ${JSON.stringify(diagnosis, null, 1)}`);
-    console.log("--------------------------------------------------");
-})
+    const records = diagnose(erp, rules);
+    const outputDir = new URL("../out/", import.meta.url);
+
+    mkdirSync(outputDir, { recursive: true });
+    writeFileSync(
+        new URL("invoice-diagnoses.json", outputDir),
+        JSON.stringify(records, null, 2) + "\n",
+        "utf8",
+    );
+
+
+    const report = compareDiagnosesWithAnswerKey(records, loadAnswerKey());
+    printComparison(report);
+}
+main();
