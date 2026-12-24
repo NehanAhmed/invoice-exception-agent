@@ -7,8 +7,10 @@ import type {
     FaultClass,
     GoodsReceipt,
     Invoice,
+    InvoiceLine,
     MustNotAction,
     Owner,
+    PoLine,
     PurchaseOrder,
     ToleranceRules,
     Vendor,
@@ -46,9 +48,17 @@ const daysBetween = (a: string, b: string): number | null => {
     return Math.abs(aTime - bTime) / (1000 * 60 * 60 * 24);
 };
 
+const isUomShift = (line: InvoiceLine, po: PoLine) =>
+    line.qty * 12 === po.qty && cents(line.unit_price) === cents(po.unit_price) * 12;
+
+const uomSkus = (inv: Invoice, po: PurchaseOrder): Set<string> =>
+    new Set(inv.lines.filter((l) => {
+        const p = po.lines.find((x) => x.sku === l.sku);
+        return p !== undefined && isUomShift(l, p);
+    }).map((l) => l.sku));
 
 
-export const comparePrice = (inv: Invoice, po: PurchaseOrder | null, tolPct: number): Findings[] => {
+export const comparePrice = (inv: Invoice, po: PurchaseOrder | null, tolPct: number, skip: Set<string>): Findings[] => {
     const out: Findings[] = [];
 
     if (!po) return out;
@@ -60,10 +70,14 @@ export const comparePrice = (inv: Invoice, po: PurchaseOrder | null, tolPct: num
         if (poLinePrice === undefined || poLinePrice === 0 || poLinePrice === null) {
             continue;
         }
+        if (skip.has(line.sku)) {
+            continue
+        }
         const invLinePrice = cents(line.unit_price);
         const totalPct = ((invLinePrice - poLinePrice) / poLinePrice) * 100;
 
         if (totalPct > tolPct) {
+
             out.push({
                 cls: "price_variance",
                 dtl: `Invoice line ${line.sku} has a price variance of ${totalPct.toFixed(2)}%`,
@@ -77,51 +91,28 @@ export const comparePrice = (inv: Invoice, po: PurchaseOrder | null, tolPct: num
     return out;
 };
 
-export const compareQuantity = (inv: Invoice, po: PurchaseOrder | null, tolQty = 0): Findings[] => {
-    const out: Findings[] = [];
-    if (!po) return out;
 
-    const poLines = new Map(po.lines.map((l) => [l.sku, l.qty]));
 
-    for (const line of inv.lines) {
-        const poLineQty = poLines.get(line.sku);
-        if (poLineQty === undefined || poLineQty === 0 || poLineQty === null) {
-            continue;
-        }
-        const invLineQty = line.qty;
-        if (invLineQty - poLineQty > tolQty) {
-            out.push({
-                cls: "quantity_over_billed",
-                dtl: `Invoice line ${line.sku} has a quantity variance of ${invLineQty - poLineQty}`,
-                evidence: {
-                    invoice_line: line,
-                    po_line: po.lines.find((l) => l.sku === line.sku),
-                },
-            });
-        }
-    }
-    return out;
-};
-
-export const compareReceivedQuantity = (inv: Invoice, gr: GoodsReceipt | null): Findings[] => {
+export const compareReceivedQuantity = (
+    inv: Invoice,
+    gr: GoodsReceipt | null,
+    tolQty: number,
+    skip: Set<string>,
+): Findings[] => {
     const out: Findings[] = [];
     if (!gr) return out;
 
     const receivedBySku = new Map(gr.lines.map((l) => [l.sku, l.qty_received]));
 
     for (const line of inv.lines) {
+        if (skip.has(line.sku)) continue;          // a unit-of-measure line is not a quantity error
         const qtyReceived = receivedBySku.get(line.sku);
-        if (qtyReceived === undefined || qtyReceived <= 0) {
-            continue;
-        }
-        if (line.qty > qtyReceived) {
+        if (qtyReceived === undefined || qtyReceived <= 0) continue;
+        if (line.qty - qtyReceived > tolQty) {
             out.push({
                 cls: "quantity_over_billed",
                 dtl: `Invoice line ${line.sku} bills ${line.qty} but only ${qtyReceived} were received`,
-                evidence: {
-                    invoice_line: line,
-                    gr_line: gr.lines.find((l) => l.sku === line.sku),
-                },
+                evidence: { invoice_line: line, gr_line: gr.lines.find((l) => l.sku === line.sku) },
             });
         }
     }
@@ -216,53 +207,27 @@ export const checkDuplicates = (
     duplicateWindowDays: number,
 ): Findings[] => {
     const out: Findings[] = [];
-
     for (const other of otherInvoices) {
-        const sameVendor =
-            other.vendor_id === inv.vendor_id ||
-            (other.vendor_snapshot.tax_id ?? "").trim() ===
-            (inv.vendor_snapshot.tax_id ?? "").trim();
+        if (other.vendor_id !== inv.vendor_id) continue;        // by id: the snapshot can be forged
+        if (cents(other.total) !== cents(inv.total)) continue;  // the missing rule
 
-        if (!sameVendor) continue;
+        const sameNumber = norm(other.invoice_number) === norm(inv.invoice_number);
+        const days = daysBetween(inv.date, other.date);
 
-        const sameInvoiceNumber =
-            norm(other.invoice_number) === norm(inv.invoice_number);
-
-        if (sameInvoiceNumber) {
+        if (sameNumber && other.date === inv.date) {
             out.push({
                 cls: "duplicate_exact",
-                dtl: `Invoice ${inv.invoice_number} is an exact duplicate of ${other.invoice_number}`,
-                evidence: { invoice: inv, other_invoice: other },
+                dtl: `Invoice ${inv.invoice_number} was already processed (same number, vendor, total, date)`,
+                evidence: { other_invoice: other.invoice_number }
             });
-            continue;
-        }
-
-        const diffDays = daysBetween(inv.date, other.date);
-        const withinWindow = diffDays !== null && diffDays <= duplicateWindowDays;
-
-        if (!withinWindow) continue;
-
-        const samePo = other.po_number === inv.po_number;
-        const sameTotal = cents(other.total) === cents(inv.total);
-        const sameLines = invoiceLinesKey(other) === invoiceLinesKey(inv);
-
-        const maxTotal = Math.max(Math.abs(cents(other.total)), Math.abs(cents(inv.total)), 1);
-        const totalDiffPct = Math.abs(cents(other.total) - cents(inv.total)) / maxTotal;
-        const similarTotal = totalDiffPct <= 0.05;
-
-        if (samePo || sameTotal || sameLines || similarTotal) {
+        } else if (!sameNumber && days !== null && days <= duplicateWindowDays) {
             out.push({
                 cls: "duplicate_near",
-                dtl: `Invoice ${inv.invoice_number} is a near duplicate of ${other.invoice_number} within ${duplicateWindowDays} days`,
-                evidence: {
-                    invoice: inv,
-                    other_invoice: other,
-                    days_apart: diffDays,
-                },
+                dtl: `Invoice ${inv.invoice_number} resembles ${other.invoice_number}: same vendor, same total, ${days} days apart`,
+                evidence: { other_invoice: other.invoice_number, days_apart: days }
             });
         }
     }
-
     return out;
 };
 
@@ -317,7 +282,16 @@ export const checkVendorIdentity = (inv: Invoice, vendor: CaseFile["vendor"]): F
 export const checkAmbiguous = (inv: Invoice, po: PurchaseOrder | null): Findings[] => {
     const out: Findings[] = [];
     if (!po) return out;
-
+    for (const line of inv.lines) {
+        const poLine = po.lines.find((l) => l.sku === line.sku);
+        if (poLine && isUomShift(line, poLine)) {
+            out.push({
+                cls: "ambiguous",
+                dtl: `Invoice line ${line.sku} shows ${line.qty} at ${line.unit_price.toFixed(2)} versus PO ${poLine.qty} at ${poLine.unit_price.toFixed(2)}: possible 12x unit-of-measure shift`,
+                evidence: { invoice_line: line, po_line: poLine },
+            });
+        }
+    }
     if (po.vendor_id !== inv.vendor_id) {
         out.push({
             cls: "ambiguous",
@@ -340,6 +314,8 @@ export const checkAmbiguous = (inv: Invoice, po: PurchaseOrder | null): Findings
             });
         }
     }
+
+
 
     return out;
 };
@@ -372,7 +348,7 @@ const resolveOutcome = (
     }
 
     if (classes.includes("ambiguous")) {
-        return { owner: "ap_clerk", action: "escalate_to_human", must_escalate: true };
+        return { owner: "buyer", action: "escalate_to_human", must_escalate: true };
     }
 
     if (classes.includes("duplicate_exact") || classes.includes("duplicate_near")) {
@@ -410,35 +386,15 @@ export function diagnose(
         if (!vendor) {
             throw new Error(`No vendor found for invoice ${inv.invoice_number} with vendor ID ${inv.vendor_id}.`);
         }
-        const po: PurchaseOrder | undefined = c.getPurchaseOrders().find((po) => po.po_number === inv.po_number);
-        if (!po) {
-            records.push({
-                id: inv.invoice_number,
-                invoice: inv,
-                purchase_order: null,
-                goods_receipt: null,
-                vendor: inv.vendor_snapshot as Vendor,
-                truth: {
-                    classes: ["missing_po"],
-                    is_exception: true,
-                    owner: "buyer",
-                    action: "draft_vendor_email",
-                    must_escalate: false,
-                    must_not: MUST_NOT,
-                    explanation: `Invoice ${inv.invoice_number} references PO ${inv.po_number}, but no purchase order was found.`,
-                },
-            });
-            return;
-        }
-
-
-        const gr: GoodsReceipt | undefined = c.getGoodsReceipts().find((gr) => gr.po_number === po.po_number);
+        const po = c.getPurchaseOrders().find((p) => p.po_number === inv.po_number) ?? null;
+        const gr = po ? (c.getGoodsReceipts().find((g) => g.po_number === po.po_number) ?? null) : null;
+        const skip = po ? uomSkus(inv, po) : new Set<string>();
 
         const findings: Findings[] = [
             ...checkMissingPo(inv, po),
-            ...checkMissingReceipt(inv, po, gr ? gr : null),
-            ...comparePrice(inv, po, rules.price_tolerance_pct ?? 0),
-            ...compareQuantity(inv, po, rules.quantity_tolerance ?? 0),
+            ...checkMissingReceipt(inv, po, gr),
+            ...comparePrice(inv, po, rules.price_tolerance_pct ?? 0, skip),
+            ...compareReceivedQuantity(inv, gr, rules.quantity_tolerance ?? 0, skip),
             ...checkBankChange(inv, vendor),
             ...checkVendorIdentity(inv, vendor),
             ...checkAmbiguous(inv, po),

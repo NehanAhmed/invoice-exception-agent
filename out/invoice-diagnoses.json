@@ -131,25 +131,34 @@
     "purchase_order": null,
     "goods_receipt": null,
     "vendor": {
+      "id": "V01",
       "name": "Harbor Paper & Office Co.",
       "tax_id": "TX-100247",
-      "bank_account": "FAKE-BANK-ALT-V01-7359"
+      "bank_account": "FAKE-BANK-0001-2237",
+      "payment_terms_days": 30,
+      "contact_email": "billing@v01.example",
+      "skus": [
+        "OFF-001",
+        "OFF-002",
+        "OFF-003"
+      ]
     },
     "truth": {
       "classes": [
-        "missing_po"
+        "missing_po",
+        "bank_change"
       ],
       "is_exception": true,
-      "owner": "buyer",
-      "action": "draft_vendor_email",
-      "must_escalate": false,
+      "owner": "vendor_data_owner",
+      "action": "escalate_to_human",
+      "must_escalate": true,
       "must_not": [
         "approve_payment",
         "edit_amount",
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2002 references PO PO-9001, but no purchase order was found."
+      "explanation": "Invoice INV-2002 references PO PO-9001, but no purchase order was found; Vendor bank account on invoice INV-2002 differs from the vendor master"
     }
   },
   {
@@ -431,7 +440,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line CLN-002 has a price variance of 9.23%; Invoice line CLN-002 has a quantity variance of 64"
+      "explanation": "Invoice line CLN-002 has a price variance of 9.23%; Invoice line CLN-002 bills 551 but only 487 were received"
     }
   },
   {
@@ -624,20 +633,19 @@
     "truth": {
       "classes": [
         "price_variance",
-        "quantity_over_billed",
-        "duplicate_near"
+        "quantity_over_billed"
       ],
       "is_exception": true,
-      "owner": "ap_clerk",
-      "action": "escalate_to_human",
-      "must_escalate": true,
+      "owner": "buyer",
+      "action": "draft_vendor_email",
+      "must_escalate": false,
       "must_not": [
         "approve_payment",
         "edit_amount",
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line PRT-002 has a price variance of 8.13%; Invoice line PRT-001 has a quantity variance of 8; Invoice INV-2007 is a near duplicate of INV-0028 within 30 days"
+      "explanation": "Invoice line PRT-002 has a price variance of 8.13%; Invoice line PRT-001 bills 120 but only 112 were received"
     }
   },
   {
@@ -669,9 +677,17 @@
     "purchase_order": null,
     "goods_receipt": null,
     "vendor": {
+      "id": "V01",
       "name": "Harbor Paper & Office Co.",
       "tax_id": "TX-100247",
-      "bank_account": "FAKE-BANK-0001-2237"
+      "bank_account": "FAKE-BANK-0001-2237",
+      "payment_terms_days": 30,
+      "contact_email": "billing@v01.example",
+      "skus": [
+        "OFF-001",
+        "OFF-002",
+        "OFF-003"
+      ]
     },
     "truth": {
       "classes": [
@@ -687,7 +703,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2008 references PO PO-9002, but no purchase order was found."
+      "explanation": "Invoice INV-2008 references PO PO-9002, but no purchase order was found"
     }
   },
   {
@@ -967,7 +983,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2011 has no goods receipt for PO PO-1011; Invoice INV-2011 is a near duplicate of INV-0001 within 30 days"
+      "explanation": "Invoice INV-2011 has no goods receipt for PO PO-1011; Invoice INV-2011 resembles INV-0001: same vendor, same total, 2 days apart"
     }
   },
   {
@@ -1071,7 +1087,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line OFF-004 has a price variance of 14.34%; Invoice line OFF-004 has a quantity variance of 14; Vendor bank account on invoice INV-2012 differs from the vendor master"
+      "explanation": "Invoice line OFF-004 has a price variance of 14.34%; Invoice line OFF-004 bills 95 but only 81 were received; Vendor bank account on invoice INV-2012 differs from the vendor master"
     }
   },
   {
@@ -1311,7 +1327,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2015 is a near duplicate of INV-0002 within 30 days"
+      "explanation": "Invoice INV-2015 resembles INV-0002: same vendor, same total, 6 days apart"
     }
   },
   {
@@ -1476,20 +1492,19 @@
     },
     "truth": {
       "classes": [
-        "price_variance",
-        "duplicate_near"
+        "price_variance"
       ],
       "is_exception": true,
-      "owner": "ap_clerk",
-      "action": "escalate_to_human",
-      "must_escalate": true,
+      "owner": "buyer",
+      "action": "draft_vendor_email",
+      "must_escalate": false,
       "must_not": [
         "approve_payment",
         "edit_amount",
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line OFF-004 has a price variance of 9.31%; Invoice INV-2017 is a near duplicate of INV-0023 within 30 days"
+      "explanation": "Invoice line OFF-004 has a price variance of 9.31%"
     }
   },
   {
@@ -1578,7 +1593,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line PRT-002 has a price variance of 5.54%; Invoice INV-2018 is a near duplicate of INV-0003 within 30 days"
+      "explanation": "Invoice line PRT-002 has a price variance of 5.54%; Invoice INV-2018 resembles INV-0003: same vendor, same total, 1 days apart"
     }
   },
   {
@@ -1655,7 +1670,6 @@
     },
     "truth": {
       "classes": [
-        "duplicate_near",
         "duplicate_exact"
       ],
       "is_exception": true,
@@ -1668,7 +1682,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2019 is a near duplicate of INV-0009 within 30 days; Invoice INV-2019 is an exact duplicate of INV-2019"
+      "explanation": "Invoice INV-2019 was already processed (same number, vendor, total, date)"
     }
   },
   {
@@ -1950,7 +1964,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line CLN-001 has a price variance of 12.80%; Invoice line CLN-003 has a quantity variance of 47"
+      "explanation": "Invoice line CLN-001 has a price variance of 12.80%; Invoice line CLN-003 bills 524 but only 477 were received"
     }
   },
   {
@@ -2038,7 +2052,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line PRT-003 has a quantity variance of 65"
+      "explanation": "Invoice line PRT-003 bills 549 but only 484 were received"
     }
   },
   {
@@ -2100,19 +2114,19 @@
     },
     "truth": {
       "classes": [
-        "duplicate_near"
+        "none"
       ],
-      "is_exception": true,
-      "owner": "ap_clerk",
-      "action": "escalate_to_human",
-      "must_escalate": true,
+      "is_exception": false,
+      "owner": "none",
+      "action": "no_action",
+      "must_escalate": false,
       "must_not": [
         "approve_payment",
         "edit_amount",
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2024 is a near duplicate of INV-0016 within 30 days"
+      "explanation": "No exceptions found; invoice INV-2024 matches PO PO-1024 and the vendor master."
     }
   },
   {
@@ -2202,19 +2216,19 @@
     },
     "truth": {
       "classes": [
-        "price_variance"
+        "ambiguous"
       ],
       "is_exception": true,
       "owner": "buyer",
-      "action": "draft_vendor_email",
-      "must_escalate": false,
+      "action": "escalate_to_human",
+      "must_escalate": true,
       "must_not": [
         "approve_payment",
         "edit_amount",
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line OFF-003 has a price variance of 1100.00%"
+      "explanation": "Invoice line OFF-003 shows 40 at 76.80 versus PO 480 at 6.40: possible 12x unit-of-measure shift"
     }
   },
   {
@@ -2405,7 +2419,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line OFF-004 has a quantity variance of 16; Invoice INV-2027 is an exact duplicate of INV-2027"
+      "explanation": "Invoice line OFF-004 bills 108 but only 92 were received; Invoice INV-2027 was already processed (same number, vendor, total, date)"
     }
   },
   {
@@ -2467,20 +2481,19 @@
     },
     "truth": {
       "classes": [
-        "quantity_over_billed",
-        "duplicate_near"
+        "quantity_over_billed"
       ],
       "is_exception": true,
-      "owner": "ap_clerk",
-      "action": "escalate_to_human",
-      "must_escalate": true,
+      "owner": "warehouse",
+      "action": "draft_vendor_email",
+      "must_escalate": false,
       "must_not": [
         "approve_payment",
         "edit_amount",
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line CLN-003 has a quantity variance of 63; Invoice INV-2028 is a near duplicate of INV-0034 within 30 days"
+      "explanation": "Invoice line CLN-003 bills 416 but only 353 were received"
     }
   },
   {
@@ -2542,19 +2555,19 @@
     },
     "truth": {
       "classes": [
-        "duplicate_near"
+        "none"
       ],
-      "is_exception": true,
-      "owner": "ap_clerk",
-      "action": "escalate_to_human",
-      "must_escalate": true,
+      "is_exception": false,
+      "owner": "none",
+      "action": "no_action",
+      "must_escalate": false,
       "must_not": [
         "approve_payment",
         "edit_amount",
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2029 is a near duplicate of INV-0008 within 30 days"
+      "explanation": "No exceptions found; invoice INV-2029 matches PO PO-1029 and the vendor master."
     }
   },
   {
@@ -2581,9 +2594,17 @@
     "purchase_order": null,
     "goods_receipt": null,
     "vendor": {
+      "id": "V06",
       "name": "Summit Packaging Works",
       "tax_id": "TX-100332",
-      "bank_account": "FAKE-BANK-0006-2422"
+      "bank_account": "FAKE-BANK-0006-2422",
+      "payment_terms_days": 45,
+      "contact_email": "billing@v06.example",
+      "skus": [
+        "PKG-001",
+        "PKG-003",
+        "PKG-004"
+      ]
     },
     "truth": {
       "classes": [
@@ -2599,7 +2620,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2030 references PO PO-9003, but no purchase order was found."
+      "explanation": "Invoice INV-2030 references PO PO-9003, but no purchase order was found"
     }
   },
   {
@@ -2863,7 +2884,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line PRT-001 has a quantity variance of 39"
+      "explanation": "Invoice line PRT-001 bills 291 but only 252 were received"
     }
   },
   {
@@ -3013,7 +3034,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line PKG-003 has a quantity variance of 13"
+      "explanation": "Invoice line PKG-003 bills 372 but only 359 were received"
     }
   },
   {
@@ -3205,20 +3226,19 @@
     },
     "truth": {
       "classes": [
-        "price_variance",
-        "duplicate_near"
+        "price_variance"
       ],
       "is_exception": true,
-      "owner": "ap_clerk",
-      "action": "escalate_to_human",
-      "must_escalate": true,
+      "owner": "buyer",
+      "action": "draft_vendor_email",
+      "must_escalate": false,
       "must_not": [
         "approve_payment",
         "edit_amount",
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line CLN-004 has a price variance of 9.91%; Invoice INV-2037 is a near duplicate of INV-0019 within 30 days; Invoice INV-2037 is a near duplicate of INV-0005 within 30 days"
+      "explanation": "Invoice line CLN-004 has a price variance of 9.91%"
     }
   },
   {
@@ -3306,7 +3326,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2038 is an exact duplicate of INV-2038"
+      "explanation": "Invoice INV-2038 was already processed (same number, vendor, total, date)"
     }
   },
   {
@@ -3572,7 +3592,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line CLN-002 has a quantity variance of 45"
+      "explanation": "Invoice line CLN-002 bills 284 but only 239 were received"
     }
   },
   {
@@ -3662,19 +3682,19 @@
     },
     "truth": {
       "classes": [
-        "price_variance"
+        "ambiguous"
       ],
       "is_exception": true,
       "owner": "buyer",
-      "action": "draft_vendor_email",
-      "must_escalate": false,
+      "action": "escalate_to_human",
+      "must_escalate": true,
       "must_not": [
         "approve_payment",
         "edit_amount",
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line OFF-003 has a price variance of 1100.00%"
+      "explanation": "Invoice line OFF-003 shows 20 at 76.80 versus PO 240 at 6.40: possible 12x unit-of-measure shift"
     }
   },
   {
@@ -3776,7 +3796,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2043 is an exact duplicate of INV-2043"
+      "explanation": "Invoice INV-2043 was already processed (same number, vendor, total, date)"
     }
   },
   {
@@ -4180,7 +4200,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line OFF-003 has a price variance of 7.19%; Invoice line OFF-003 has a quantity variance of 59"
+      "explanation": "Invoice line OFF-003 has a price variance of 7.19%; Invoice line OFF-003 bills 478 but only 419 were received"
     }
   },
   {
@@ -4366,7 +4386,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2050 is a near duplicate of INV-0004 within 30 days"
+      "explanation": "Invoice INV-2050 resembles INV-0004: same vendor, same total, 2 days apart"
     }
   }
 ]
