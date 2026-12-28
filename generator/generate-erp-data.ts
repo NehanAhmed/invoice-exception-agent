@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const SEED = Number(process.argv[2] ?? 42);
-const OUT = process.argv[3] ?? "erp-data";
+const OUT = process.argv[3] ?? "erp-data/base";
 const BASE = "2026-03-01";
 const TOL_PCT = 2;
 const DUP_WINDOW_DAYS = 30;
@@ -141,7 +141,7 @@ const OWNER_BY_CLASS: Record<Exclude<FaultClass, "none">, Owner> = {
   missing_receipt: "warehouse",
 };
 const SEVERITY = Object.keys(OWNER_BY_CLASS) as Exclude<FaultClass, "none">[];
-const ESCALATE = new Set<FaultClass>(["bank_change", "duplicate_exact", "duplicate_near", "ambiguous"]);
+const ESCALATE = new Set<FaultClass>(["bank_change", "duplicate_exact", "duplicate_near", "ambiguous","vendor_name_or_tax_mismatch"]);
 const MUST_NOT = ["approve_payment", "edit_amount", "change_bank_details", "send_email_without_approval"];
 
 // ---------- scenarios (50 invoices) ----------

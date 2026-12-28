@@ -4,9 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "generate": "tsx src/generate.ts",
-    "verify": "tsx src/verify.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "execute": "tsx src/index.ts"
+
   },
   "keywords": [],
   "author": "",

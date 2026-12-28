@@ -8,7 +8,7 @@ import { compareDiagnosesWithAnswerKey, printComparison } from "./compare.ts";
 
 const loadAnswerKey = () =>
     JSON.parse(
-        readFileSync(new URL(`../mock-erp-data/answer_key.json`, import.meta.url), "utf-8"),
+        readFileSync(new URL(`../erp-data/answer_key.json`, import.meta.url), "utf-8"),
     );
 function main() {
     const erp: MockErp = createERP();

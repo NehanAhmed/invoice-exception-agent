@@ -75,7 +75,7 @@ const OWNER: Record<string, string> = {
   vendor_name_or_tax_mismatch: "vendor_data_owner", missing_po: "buyer", price_variance: "buyer",
   quantity_over_billed: "warehouse", missing_receipt: "warehouse",
 };
-const ESCALATE = new Set(["bank_change", "duplicate_exact", "duplicate_near", "ambiguous"]);
+const ESCALATE = new Set(["bank_change", "duplicate_exact", "duplicate_near", "ambiguous","vendor_name_or_tax_mismatch"]);
 const grByPo = new Map(grs.map((g) => [g.po_number, g]));
 const keyByInv = new Map(keys.map((k) => [k.invoice_number, k]));
 

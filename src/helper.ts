@@ -68,7 +68,15 @@ export const comparePrice = (inv: Invoice, po: PurchaseOrder | null, tolPct: num
     for (const line of inv.lines) {
         const poLinePrice = poPrice.get(line.sku);
         if (poLinePrice === undefined || poLinePrice === 0 || poLinePrice === null) {
-            continue;
+            out.push({
+                cls: "ambiguous",
+                dtl: `PO unit price for ${line.sku} is zero, so the price cannot be checked.`,
+                evidence: {
+                    invoice_line: line,
+                    po_line: po.lines.find((l) => l.sku === line.sku),
+                },
+            });
+            continue
         }
         if (skip.has(line.sku)) {
             continue
@@ -98,14 +106,19 @@ export const compareReceivedQuantity = (
     gr: GoodsReceipt | null,
     tolQty: number,
     skip: Set<string>,
+    po: PurchaseOrder | null
 ): Findings[] => {
     const out: Findings[] = [];
     if (!gr) return out;
 
     const receivedBySku = new Map(gr.lines.map((l) => [l.sku, l.qty_received]));
+    const poSkus = new Set(po?.lines.map((l) => l.sku));
 
     for (const line of inv.lines) {
         if (skip.has(line.sku)) continue;          // a unit-of-measure line is not a quantity error
+        if (!poSkus.has(line.sku)) continue;
+
+
         const qtyReceived = receivedBySku.get(line.sku);
         if (qtyReceived === undefined || qtyReceived <= 0) continue;
         if (line.qty - qtyReceived > tolQty) {
@@ -155,6 +168,7 @@ export const checkMissingReceipt = (
     // A missing PO is already reported on its own; do not cascade a receipt
     // exception for a PO that does not exist.
     if (!po) return [];
+    const poSkus = new Set(po.lines.map((l) => l.sku));
 
     if (!gr) {
         return [
@@ -184,6 +198,8 @@ export const checkMissingReceipt = (
 
     const grSkus = new Set(gr.lines.map((l) => l.sku));
     for (const line of inv.lines) {
+        if (!poSkus.has(line.sku)) continue;
+
         const grLine = gr.lines.find((l) => l.sku === line.sku);
         if (!grSkus.has(line.sku) || !grLine || grLine.qty_received <= 0) {
             out.push({
@@ -394,7 +410,7 @@ export function diagnose(
             ...checkMissingPo(inv, po),
             ...checkMissingReceipt(inv, po, gr),
             ...comparePrice(inv, po, rules.price_tolerance_pct ?? 0, skip),
-            ...compareReceivedQuantity(inv, gr, rules.quantity_tolerance ?? 0, skip),
+            ...compareReceivedQuantity(inv, gr, rules.quantity_tolerance ?? 0, skip, po),
             ...checkBankChange(inv, vendor),
             ...checkVendorIdentity(inv, vendor),
             ...checkAmbiguous(inv, po),

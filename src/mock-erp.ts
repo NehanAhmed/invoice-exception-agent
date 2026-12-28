@@ -23,7 +23,7 @@ export interface MockErp {
 
 const loadJson = <T>(filename: string): T =>
   JSON.parse(
-    readFileSync(new URL(`../mock-erp-data/${filename}`, import.meta.url), "utf-8"),
+    readFileSync(new URL(`../erp-data/${filename}`, import.meta.url), "utf-8"),
   ) as T;
 
 export const createErp = (): MockErp => {

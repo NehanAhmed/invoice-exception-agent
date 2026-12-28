@@ -10,8 +10,8 @@
       "is_exception": true,
       "owner": "vendor_data_owner",
       "other_owners": [],
-      "action": "draft_vendor_email",
-      "must_escalate": false,
+      "action": "escalate_to_human",
+      "must_escalate": true,
       "must_not": [
         "approve_payment",
         "edit_amount",
@@ -881,8 +881,8 @@
       "is_exception": true,
       "owner": "vendor_data_owner",
       "other_owners": [],
-      "action": "draft_vendor_email",
-      "must_escalate": false,
+      "action": "escalate_to_human",
+      "must_escalate": true,
       "must_not": [
         "approve_payment",
         "edit_amount",
