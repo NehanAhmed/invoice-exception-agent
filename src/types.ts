@@ -150,6 +150,6 @@ export interface CaseFile {
   invoice: Invoice;
   purchase_order: PurchaseOrder | null;
   goods_receipt: GoodsReceipt | null;
-  vendor: Vendor;
+  vendor: Vendor | null;
   truth: Truth;
 }

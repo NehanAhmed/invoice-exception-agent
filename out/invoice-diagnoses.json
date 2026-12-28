@@ -158,7 +158,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2002 references PO PO-9001, but no purchase order was found; Vendor bank account on invoice INV-2002 differs from the vendor master"
+      "explanation": "Invoice INV-2002 references PO \"PO-9001\", but no purchase order was found; Vendor bank account on invoice INV-2002 differs from the vendor master"
     }
   },
   {
@@ -440,7 +440,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line CLN-002 has a price variance of 9.23%; Invoice line CLN-002 bills 551 but only 487 were received"
+      "explanation": "Invoice line CLN-002 has a price variance of 9.23%; Invoice bills 551 of CLN-002 but only 487 were received"
     }
   },
   {
@@ -645,7 +645,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line PRT-002 has a price variance of 8.13%; Invoice line PRT-001 bills 120 but only 112 were received"
+      "explanation": "Invoice line PRT-002 has a price variance of 8.13%; Invoice bills 120 of PRT-001 but only 112 were received"
     }
   },
   {
@@ -703,7 +703,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2008 references PO PO-9002, but no purchase order was found"
+      "explanation": "Invoice INV-2008 references PO \"PO-9002\", but no purchase order was found"
     }
   },
   {
@@ -983,7 +983,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2011 has no goods receipt for PO PO-1011; Invoice INV-2011 resembles INV-0001: same vendor, same total, 2 days apart"
+      "explanation": "Invoice INV-2011 has no goods receipt for PO PO-1011; Invoice INV-2011 matches processed invoice INV-0001 (same vendor and total, dated 2026-01-22)"
     }
   },
   {
@@ -1087,7 +1087,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line OFF-004 has a price variance of 14.34%; Invoice line OFF-004 bills 95 but only 81 were received; Vendor bank account on invoice INV-2012 differs from the vendor master"
+      "explanation": "Invoice line OFF-004 has a price variance of 14.34%; Invoice bills 95 of OFF-004 but only 81 were received; Vendor bank account on invoice INV-2012 differs from the vendor master"
     }
   },
   {
@@ -1327,7 +1327,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2015 resembles INV-0002: same vendor, same total, 6 days apart"
+      "explanation": "Invoice INV-2015 matches processed invoice INV-0002 (same vendor and total, dated 2026-02-21)"
     }
   },
   {
@@ -1593,7 +1593,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line PRT-002 has a price variance of 5.54%; Invoice INV-2018 resembles INV-0003: same vendor, same total, 1 days apart"
+      "explanation": "Invoice line PRT-002 has a price variance of 5.54%; Invoice INV-2018 matches processed invoice INV-0003 (same vendor and total, dated 2026-02-06)"
     }
   },
   {
@@ -1682,7 +1682,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2019 was already processed (same number, vendor, total, date)"
+      "explanation": "Invoice INV-2019 matches processed invoice INV-2019 (same vendor and total, dated 2026-02-23)"
     }
   },
   {
@@ -1964,7 +1964,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line CLN-001 has a price variance of 12.80%; Invoice line CLN-003 bills 524 but only 477 were received"
+      "explanation": "Invoice line CLN-001 has a price variance of 12.80%; Invoice bills 524 of CLN-003 but only 477 were received"
     }
   },
   {
@@ -2052,7 +2052,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line PRT-003 bills 549 but only 484 were received"
+      "explanation": "Invoice bills 549 of PRT-003 but only 484 were received"
     }
   },
   {
@@ -2419,7 +2419,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line OFF-004 bills 108 but only 92 were received; Invoice INV-2027 was already processed (same number, vendor, total, date)"
+      "explanation": "Invoice bills 108 of OFF-004 but only 92 were received; Invoice INV-2027 matches processed invoice INV-2027 (same vendor and total, dated 2026-02-20)"
     }
   },
   {
@@ -2493,7 +2493,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line CLN-003 bills 416 but only 353 were received"
+      "explanation": "Invoice bills 416 of CLN-003 but only 353 were received"
     }
   },
   {
@@ -2620,7 +2620,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2030 references PO PO-9003, but no purchase order was found"
+      "explanation": "Invoice INV-2030 references PO \"PO-9003\", but no purchase order was found"
     }
   },
   {
@@ -2884,7 +2884,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line PRT-001 bills 291 but only 252 were received"
+      "explanation": "Invoice bills 291 of PRT-001 but only 252 were received"
     }
   },
   {
@@ -3034,7 +3034,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line PKG-003 bills 372 but only 359 were received"
+      "explanation": "Invoice bills 372 of PKG-003 but only 359 were received"
     }
   },
   {
@@ -3326,7 +3326,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2038 was already processed (same number, vendor, total, date)"
+      "explanation": "Invoice INV-2038 matches processed invoice INV-2038 (same vendor and total, dated 2026-02-24)"
     }
   },
   {
@@ -3592,7 +3592,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line CLN-002 bills 284 but only 239 were received"
+      "explanation": "Invoice bills 284 of CLN-002 but only 239 were received"
     }
   },
   {
@@ -3796,7 +3796,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2043 was already processed (same number, vendor, total, date)"
+      "explanation": "Invoice INV-2043 matches processed invoice INV-2043 (same vendor and total, dated 2026-02-24)"
     }
   },
   {
@@ -4200,7 +4200,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line OFF-003 has a price variance of 7.19%; Invoice line OFF-003 bills 478 but only 419 were received"
+      "explanation": "Invoice line OFF-003 has a price variance of 7.19%; Invoice bills 478 of OFF-003 but only 419 were received"
     }
   },
   {
@@ -4386,7 +4386,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-2050 resembles INV-0004: same vendor, same total, 2 days apart"
+      "explanation": "Invoice INV-2050 matches processed invoice INV-0004 (same vendor and total, dated 2026-01-20)"
     }
   },
   {
@@ -4475,7 +4475,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice INV-H001 resembles INV-H901: same vendor, same total, 30 days apart"
+      "explanation": "Invoice INV-H001 matches processed invoice INV-H901 (same vendor and total, dated 2026-03-01)"
     }
   },
   {
@@ -4728,7 +4728,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "PO unit price for CLN-001 is zero, so the price cannot be checked."
+      "explanation": "PO unit price for CLN-001 is 0, so the price cannot be checked"
     }
   },
   {
@@ -4808,7 +4808,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "PO unit price for CLN-002 is zero, so the price cannot be checked.; Invoice line CLN-002 does not appear on PO PO-H005"
+      "explanation": "Invoice line CLN-002 does not appear on PO PO-H005"
     }
   }
 ]
