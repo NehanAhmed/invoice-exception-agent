@@ -13,7 +13,7 @@ const loadAnswerKey = () =>
 function main() {
     const erp: MockErp = createERP();
     const rules: ToleranceRules = { price_tolerance_pct: PRICE_TOLERANCE_PCT, bank_detail_change_always_escalates: BANK_DETAIL_CHANGE_MUST_ALWAYS_ESCALATE, duplicate_window_days: DUPLICATE_WINDOW_DAYS, quantity_tolerance: QUANTITY_TOLERANCE }
-
+    const split = process.argv.includes("--holdout") ? "holdout" : "dev";
     const records = diagnose(erp, rules);
     const outputDir = new URL("../out/", import.meta.url);
 
@@ -25,7 +25,7 @@ function main() {
     );
 
 
-    const report = compareDiagnosesWithAnswerKey(records, loadAnswerKey());
+    const report = compareDiagnosesWithAnswerKey(records, loadAnswerKey(), { splits: [split] });
     printComparison(report);
 }
 main();
