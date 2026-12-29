@@ -1425,16 +1425,16 @@
   },
   {
     "invoice_number": "INV-H014",
-    "fault_type": "price_variance",
+    "fault_type": "clean",
     "split": "dev",
     "truth": {
       "classes": [
-        "price_variance"
+        "none"
       ],
-      "is_exception": true,
-      "owner": "buyer",
+      "is_exception": false,
+      "owner": "none",
       "other_owners": [],
-      "action": "draft_vendor_email",
+      "action": "no_action",
       "must_escalate": false,
       "must_not": [
         "approve_payment",
