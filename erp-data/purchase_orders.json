@@ -963,5 +963,130 @@
         "unit_price": 5.35
       }
     ]
+  },
+  {
+    "po_number": "PO-H006",
+    "vendor_id": "V03",
+    "date": "2026-03-20",
+    "lines": [
+      {
+        "sku": "CLN-001",
+        "qty": 100,
+        "unit_price": 11.8
+      }
+    ]
+  },
+  {
+    "po_number": "PO-H007",
+    "vendor_id": "V03",
+    "date": "2026-03-20",
+    "lines": [
+      {
+        "sku": "CLN-003",
+        "qty": 90,
+        "unit_price": 8.95
+      }
+    ]
+  },
+  {
+    "po_number": "PO-H008",
+    "vendor_id": "V01",
+    "date": "2026-03-20",
+    "lines": [
+      {
+        "sku": "CLN-002",
+        "qty": 40,
+        "unit_price": 27.4
+      }
+    ]
+  },
+  {
+    "po_number": "PO-H009",
+    "vendor_id": "V03",
+    "date": "2026-03-20",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty": 200,
+        "unit_price": 5.35
+      }
+    ]
+  },
+  {
+    "po_number": "PO-H010",
+    "vendor_id": "V99",
+    "date": "2026-03-20",
+    "lines": [
+      {
+        "sku": "CLN-001",
+        "qty": 25,
+        "unit_price": 11.8
+      }
+    ]
+  },
+  {
+    "po_number": "PO-H011",
+    "vendor_id": "V03",
+    "date": "2026-03-20",
+    "lines": [
+      {
+        "sku": "CLN-001",
+        "qty": 50,
+        "unit_price": 11.8
+      },
+      {
+        "sku": "CLN-004",
+        "qty": 10,
+        "unit_price": 5.35
+      }
+    ]
+  },
+  {
+    "po_number": "PO-H012",
+    "vendor_id": "V03",
+    "date": "2026-03-20",
+    "lines": [
+      {
+        "sku": "CLN-002",
+        "qty": 15,
+        "unit_price": 27.4
+      }
+    ]
+  },
+  {
+    "po_number": "PO-H013",
+    "vendor_id": "V03",
+    "date": "2026-03-20",
+    "lines": [
+      {
+        "sku": "CLN-001",
+        "qty": 100,
+        "unit_price": 11.8
+      }
+    ]
+  },
+  {
+    "po_number": "PO-H014",
+    "vendor_id": "V03",
+    "date": "2026-03-20",
+    "lines": [
+      {
+        "sku": "CLN-001",
+        "qty": 130,
+        "unit_price": 11.8
+      }
+    ]
+  },
+  {
+    "po_number": "PO-H015",
+    "vendor_id": "V03",
+    "date": "2026-03-20",
+    "lines": [
+      {
+        "sku": "CLN-003",
+        "qty": 35,
+        "unit_price": 8.95
+      }
+    ]
   }
 ]

@@ -50,7 +50,7 @@ const ALWAYS_ESCALATE = new Set<FaultClass>([
 ]);
 
 const cents = (n: number) => Math.round(n * 100);
-const norm = (value: string) => value.trim().toLowerCase();
+const norm = (value: string) => value.trim().toLowerCase().replace(/[-\s]/g, "")
 
 const daysBetween = (a: string, b: string): number | null => {
     const diff = Math.abs(Date.parse(a) - Date.parse(b));
@@ -178,27 +178,55 @@ export const compareReceivedQuantity = (
     po: PurchaseOrder | null,
     grs: GoodsReceipt[],
     tolQty: number,
+    windowDays: number,
     skip: Set<string>,
+    processed: Invoice[]
 ): Finding[] => {
     if (!po) return [];
     const poSkus = new Set(po.lines.map((l) => l.sku));
-    const billed = sumBySku(inv.lines, (l) => l.qty);
-    const received = sumBySku(grs.flatMap((g) => g.lines), (l) => l.qty_received);
+    const billed = sumBySku(inv.lines, (l) => l.qty); // INVOICE QUANTITY TOTAL
+    const received = sumBySku(grs.flatMap((g) => g.lines), (l) => l.qty_received); // GOODS RECEIVED TOTAL
     const out: Finding[] = [];
+    const duplicateNumbers = new Set(
+        checkDuplicates(inv, processed, windowDays).map((f) => f.evidence.other_invoice),
+    );
+    const matchingInvoices = processed.filter(
+        (other) =>
+            other.po_number === po.po_number &&
+            !duplicateNumbers.has(other.invoice_number),
+    );
 
-    for (const [sku, billedQty] of billed) {
+    const previouslyBilled = sumBySku(
+        matchingInvoices.flatMap((invoice) => invoice.lines),
+        (line) => line.qty
+    );
+
+    for (const [sku, currentBilledQty] of billed) {
         const receivedQty = received.get(sku) ?? 0;
-        // Nothing received is reported by checkMissingReceipt.
-        if (skip.has(sku) || !poSkus.has(sku) || receivedQty <= 0) continue;
+        const previousBilledQty = previouslyBilled.get(sku) ?? 0;
 
-        if (billedQty - receivedQty > tolQty) {
+        if (skip.has(sku) || !poSkus.has(sku) || receivedQty <= 0) {
+            continue;
+        }
+
+        const totalBilledQty = previousBilledQty + currentBilledQty;
+
+        if (totalBilledQty - receivedQty > tolQty) {
             out.push({
                 cls: "quantity_over_billed",
-                dtl: `Invoice bills ${billedQty} of ${sku} but only ${receivedQty} were received`,
-                evidence: { sku, billed: billedQty, received: receivedQty },
+                dtl: `Invoice bills ${totalBilledQty} of ${sku} across invoices, but only ${receivedQty} were received`,
+                evidence: {
+                    sku,
+                    previously_billed: previousBilledQty,
+                    current_billed: currentBilledQty,
+                    total_billed: totalBilledQty,
+                    received: receivedQty,
+                },
             });
         }
     }
+
+
     return out;
 };
 
@@ -211,6 +239,7 @@ export const checkDuplicates = (
 
     for (const other of processed) {
         if (other.vendor_id !== inv.vendor_id) continue; // by id: the snapshot can be forged
+
         if (cents(other.total) !== cents(inv.total)) continue;
 
         const sameNumber = norm(other.invoice_number) === norm(inv.invoice_number);
@@ -328,7 +357,7 @@ export function diagnose(erp: MockErp, rules: ToleranceRules): CaseFile[] {
             ...checkMissingPo(inv, po),
             ...checkMissingReceipt(inv, po, grs),
             ...comparePrice(inv, po, rules.price_tolerance_pct, skip),
-            ...compareReceivedQuantity(inv, po, grs, rules.quantity_tolerance, skip),
+            ...compareReceivedQuantity(inv, po, grs, rules.quantity_tolerance, rules.duplicate_window_days, skip, erp.getOtherInvoices()),
             ...vendorFindings,
             ...checkAmbiguous(inv, po),
             ...checkDuplicates(inv, erp.getOtherInvoices(), rules.duplicate_window_days),

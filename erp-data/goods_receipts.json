@@ -776,5 +776,130 @@
         "qty_received": 70
       }
     ]
+  },
+  {
+    "gr_number": "GR-H006",
+    "po_number": "PO-H006",
+    "date": "2026-03-25",
+    "lines": [
+      {
+        "sku": "CLN-001",
+        "qty_received": 100
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-H007A",
+    "po_number": "PO-H007",
+    "date": "2026-03-25",
+    "lines": [
+      {
+        "sku": "CLN-003",
+        "qty_received": 55
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-H007B",
+    "po_number": "PO-H007",
+    "date": "2026-03-26",
+    "lines": [
+      {
+        "sku": "CLN-003",
+        "qty_received": 35
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-H008",
+    "po_number": "PO-H008",
+    "date": "2026-03-25",
+    "lines": [
+      {
+        "sku": "CLN-002",
+        "qty_received": 40
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-H009",
+    "po_number": "PO-H009",
+    "date": "2026-03-25",
+    "lines": [
+      {
+        "sku": "CLN-004",
+        "qty_received": 200
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-H010",
+    "po_number": "PO-H010",
+    "date": "2026-03-25",
+    "lines": [
+      {
+        "sku": "CLN-001",
+        "qty_received": 25
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-H011",
+    "po_number": "PO-H011",
+    "date": "2026-03-25",
+    "lines": [
+      {
+        "sku": "CLN-001",
+        "qty_received": 50
+      },
+      {
+        "sku": "CLN-004",
+        "qty_received": 10
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-H012",
+    "po_number": "PO-H012",
+    "date": "2026-03-25",
+    "lines": [
+      {
+        "sku": "CLN-002",
+        "qty_received": 15
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-H013",
+    "po_number": "PO-H013",
+    "date": "2026-03-25",
+    "lines": [
+      {
+        "sku": "CLN-001",
+        "qty_received": 100
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-H014",
+    "po_number": "PO-H014",
+    "date": "2026-03-25",
+    "lines": [
+      {
+        "sku": "CLN-001",
+        "qty_received": 130
+      }
+    ]
+  },
+  {
+    "gr_number": "GR-H015",
+    "po_number": "PO-H015",
+    "date": "2026-03-25",
+    "lines": [
+      {
+        "sku": "CLN-003",
+        "qty_received": 35
+      }
+    ]
   }
 ]

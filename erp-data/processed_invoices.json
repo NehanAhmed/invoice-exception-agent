@@ -988,5 +988,43 @@
       "tax_id": "TX-100281",
       "bank_account": "FAKE-BANK-0003-2311"
     }
+  },
+  {
+    "invoice_number": "inv h012",
+    "vendor_id": "V03",
+    "po_number": "PO-H012",
+    "date": "2026-03-31",
+    "lines": [
+      {
+        "sku": "CLN-002",
+        "qty": 15,
+        "unit_price": 27.4
+      }
+    ],
+    "total": 411,
+    "vendor_snapshot": {
+      "name": "BrightWash Cleaning Supplies",
+      "tax_id": "TX-100281",
+      "bank_account": "FAKE-BANK-0003-2311"
+    }
+  },
+  {
+    "invoice_number": "INV-H913",
+    "vendor_id": "V03",
+    "po_number": "PO-H013",
+    "date": "2026-03-10",
+    "lines": [
+      {
+        "sku": "CLN-001",
+        "qty": 100,
+        "unit_price": 11.8
+      }
+    ],
+    "total": 1180,
+    "vendor_snapshot": {
+      "name": "BrightWash Cleaning Supplies",
+      "tax_id": "TX-100281",
+      "bank_account": "FAKE-BANK-0003-2311"
+    }
   }
 ]

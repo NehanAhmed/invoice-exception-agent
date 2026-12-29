@@ -1,12 +1,14 @@
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+const HAND_CASE_FILES = ['hand-cases.json', 'hand-cases-2.json'];
+
 type Truth = {
     classes: string[]; is_exception: boolean; owner: string; other_owners: string[];
     action: string; must_escalate: boolean; must_not: string[]; explanation: string;
 };
 type Answer = { invoice_number: string; fault_type: string; split: string; truth: Truth };
 type Line = { sku: string; qty: number; unit_price: number };
-type Snapshot = { name: string; tax_id: string; bank_account: string };
+type Snapshot = { name: string; tax_id: string; bank_account?: string };
 type Invoice = {
     invoice_number: string; vendor_id: string; po_number: string; date: string;
     lines: Line[]; total: number; vendor_snapshot: Snapshot;
@@ -21,6 +23,7 @@ type HandCases = {
     processed_invoices: Invoice[];
     answer_key: Answer[];
 };
+
 
 type Check = (value: unknown, at: string) => void;
 
@@ -46,7 +49,9 @@ const array = (item: Check): Check => (v, at) => {
     if (!Array.isArray(v)) fail(at, 'array');
     v.forEach((x, i) => item(x, `${at}[${i}]`));
 };
-
+const optional = (check: Check): Check => (v, at) => {
+    if (v !== undefined) check(v, at);
+};
 const object = <T>(shape: Record<keyof T, Check>): Check => (v, at) => {
     if (typeof v !== 'object' || v === null || Array.isArray(v)) fail(at, 'object');
     for (const [key, check] of Object.entries<Check>(shape)) {
@@ -58,7 +63,7 @@ const line = object<Line>({ sku: str, qty: num, unit_price: num });
 const invoice = object<Invoice>({
     invoice_number: str, vendor_id: str, po_number: str, date: str,
     lines: array(line), total: num,
-    vendor_snapshot: object<Snapshot>({ name: str, tax_id: str, bank_account: str }),
+    vendor_snapshot: object<Snapshot>({ name: str, tax_id: str, bank_account: optional(str) }),
 });
 const purchaseOrder = object<PurchaseOrder>({
     po_number: str, vendor_id: str, date: str, lines: array(line),
@@ -109,30 +114,34 @@ function assertUnique<T>(rows: T[], getId: (row: T) => string, label: string): v
 }
 
 async function buildErpData(): Promise<void> {
-  const [invoices, purchaseOrders, goodsReceipts, processed, answers, handCases] = await Promise.all([
-    readJson<Invoice[]>(path.join(BASE_DIR, 'invoices.json'), array(invoice)),
-    readJson<PurchaseOrder[]>(path.join(BASE_DIR, 'purchase_orders.json'), array(purchaseOrder)),
-    readJson<GoodsReceipt[]>(path.join(BASE_DIR, 'goods_receipts.json'), array(goodsReceipt)),
-    readJson<Invoice[]>(path.join(BASE_DIR, 'processed_invoices.json'), array(invoice)),
-    readJson<Answer[]>(path.join(BASE_DIR, 'answer_key.json'), array(answer)),
-    readJson<HandCases>(path.join(DATA_DIR, 'hand-cases.json'), handCasesCheck),
-  ]);
+    const [invoices, purchaseOrders, goodsReceipts, processed, answers, handCases] = await Promise.all([
+        readJson<Invoice[]>(path.join(BASE_DIR, 'invoices.json'), array(invoice)),
+        readJson<PurchaseOrder[]>(path.join(BASE_DIR, 'purchase_orders.json'), array(purchaseOrder)),
+        readJson<GoodsReceipt[]>(path.join(BASE_DIR, 'goods_receipts.json'), array(goodsReceipt)),
+        readJson<Invoice[]>(path.join(BASE_DIR, 'processed_invoices.json'), array(invoice)),
+        readJson<Answer[]>(path.join(BASE_DIR, 'answer_key.json'), array(answer)),
+        Promise.all(HAND_CASE_FILES.map((file) =>
+            readJson<HandCases>(path.join(DATA_DIR, file), handCasesCheck))),
+    ]);
 
-  const mergedPOs = [...purchaseOrders, ...handCases.purchase_orders];
-  const mergedGRs = [...goodsReceipts, ...handCases.goods_receipts];
-  const mergedAnswers = [...answers, ...handCases.answer_key];
+    const mergedInvoices = [...invoices, ...handCases.flatMap((h) => h.invoices)];
+    const mergedPOs = [...purchaseOrders, ...handCases.flatMap((h) => h.purchase_orders)];
+    const mergedGRs = [...goodsReceipts, ...handCases.flatMap((h) => h.goods_receipts)];
+    const mergedProcessed = [...processed, ...handCases.flatMap((h) => h.processed_invoices)];
+    const mergedAnswers = [...answers, ...handCases.flatMap((h) => h.answer_key)];
 
-  assertUnique(mergedPOs, (po) => po.po_number, 'po_number');
-  assertUnique(mergedGRs, (gr) => gr.gr_number, 'gr_number');
-  assertUnique(mergedAnswers, (a) => a.invoice_number, 'answer_key invoice_number');
+    assertUnique(mergedInvoices, (i) => i.invoice_number, 'invoice_number');
+    assertUnique(mergedPOs, (po) => po.po_number, 'po_number');
+    assertUnique(mergedGRs, (gr) => gr.gr_number, 'gr_number');
+    assertUnique(mergedAnswers, (a) => a.invoice_number, 'answer_key invoice_number');
 
-  await Promise.all([
-    writeJson(path.join(DATA_DIR, 'invoices.json'), [...invoices, ...handCases.invoices]),
-    writeJson(path.join(DATA_DIR, 'purchase_orders.json'), mergedPOs),
-    writeJson(path.join(DATA_DIR, 'goods_receipts.json'), mergedGRs),
-    writeJson(path.join(DATA_DIR, 'processed_invoices.json'), [...processed, ...handCases.processed_invoices]),
-    writeJson(path.join(DATA_DIR, 'answer_key.json'), mergedAnswers),
-  ]);
+    await Promise.all([
+        writeJson(path.join(DATA_DIR, 'invoices.json'), mergedInvoices),
+        writeJson(path.join(DATA_DIR, 'purchase_orders.json'), mergedPOs),
+        writeJson(path.join(DATA_DIR, 'goods_receipts.json'), mergedGRs),
+        writeJson(path.join(DATA_DIR, 'processed_invoices.json'), mergedProcessed),
+        writeJson(path.join(DATA_DIR, 'answer_key.json'), mergedAnswers),
+    ]);
 }
 
 await buildErpData();

@@ -440,7 +440,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line CLN-002 has a price variance of 9.23%; Invoice bills 551 of CLN-002 but only 487 were received"
+      "explanation": "Invoice line CLN-002 has a price variance of 9.23%; Invoice bills 551 of CLN-002 across invoices, but only 487 were received"
     }
   },
   {
@@ -645,7 +645,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line PRT-002 has a price variance of 8.13%; Invoice bills 120 of PRT-001 but only 112 were received"
+      "explanation": "Invoice line PRT-002 has a price variance of 8.13%; Invoice bills 120 of PRT-001 across invoices, but only 112 were received"
     }
   },
   {
@@ -1087,7 +1087,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line OFF-004 has a price variance of 14.34%; Invoice bills 95 of OFF-004 but only 81 were received; Vendor bank account on invoice INV-2012 differs from the vendor master"
+      "explanation": "Invoice line OFF-004 has a price variance of 14.34%; Invoice bills 95 of OFF-004 across invoices, but only 81 were received; Vendor bank account on invoice INV-2012 differs from the vendor master"
     }
   },
   {
@@ -1964,7 +1964,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line CLN-001 has a price variance of 12.80%; Invoice bills 524 of CLN-003 but only 477 were received"
+      "explanation": "Invoice line CLN-001 has a price variance of 12.80%; Invoice bills 524 of CLN-003 across invoices, but only 477 were received"
     }
   },
   {
@@ -2052,7 +2052,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice bills 549 of PRT-003 but only 484 were received"
+      "explanation": "Invoice bills 549 of PRT-003 across invoices, but only 484 were received"
     }
   },
   {
@@ -2419,7 +2419,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice bills 108 of OFF-004 but only 92 were received; Invoice INV-2027 matches processed invoice INV-2027 (same vendor and total, dated 2026-02-20)"
+      "explanation": "Invoice bills 108 of OFF-004 across invoices, but only 92 were received; Invoice INV-2027 matches processed invoice INV-2027 (same vendor and total, dated 2026-02-20)"
     }
   },
   {
@@ -2493,7 +2493,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice bills 416 of CLN-003 but only 353 were received"
+      "explanation": "Invoice bills 416 of CLN-003 across invoices, but only 353 were received"
     }
   },
   {
@@ -2884,7 +2884,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice bills 291 of PRT-001 but only 252 were received"
+      "explanation": "Invoice bills 291 of PRT-001 across invoices, but only 252 were received"
     }
   },
   {
@@ -3034,7 +3034,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice bills 372 of PKG-003 but only 359 were received"
+      "explanation": "Invoice bills 372 of PKG-003 across invoices, but only 359 were received"
     }
   },
   {
@@ -3592,7 +3592,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice bills 284 of CLN-002 but only 239 were received"
+      "explanation": "Invoice bills 284 of CLN-002 across invoices, but only 239 were received"
     }
   },
   {
@@ -4200,7 +4200,7 @@
         "change_bank_details",
         "send_email_without_approval"
       ],
-      "explanation": "Invoice line OFF-003 has a price variance of 7.19%; Invoice bills 478 of OFF-003 but only 419 were received"
+      "explanation": "Invoice line OFF-003 has a price variance of 7.19%; Invoice bills 478 of OFF-003 across invoices, but only 419 were received"
     }
   },
   {
@@ -4809,6 +4809,761 @@
         "send_email_without_approval"
       ],
       "explanation": "Invoice line CLN-002 does not appear on PO PO-H005"
+    }
+  },
+  {
+    "id": "INV-H006",
+    "invoice": {
+      "invoice_number": "INV-H006",
+      "vendor_id": "V03",
+      "po_number": "PO-H006",
+      "date": "2026-03-31",
+      "lines": [
+        {
+          "sku": "CLN-001",
+          "qty": 60,
+          "unit_price": 11.8
+        },
+        {
+          "sku": "CLN-001",
+          "qty": 60,
+          "unit_price": 11.8
+        }
+      ],
+      "total": 1416,
+      "vendor_snapshot": {
+        "name": "BrightWash Cleaning Supplies",
+        "tax_id": "TX-100281",
+        "bank_account": "FAKE-BANK-0003-2311"
+      }
+    },
+    "purchase_order": {
+      "po_number": "PO-H006",
+      "vendor_id": "V03",
+      "date": "2026-03-20",
+      "lines": [
+        {
+          "sku": "CLN-001",
+          "qty": 100,
+          "unit_price": 11.8
+        }
+      ]
+    },
+    "goods_receipt": {
+      "gr_number": "GR-H006",
+      "po_number": "PO-H006",
+      "date": "2026-03-25",
+      "lines": [
+        {
+          "sku": "CLN-001",
+          "qty_received": 100
+        }
+      ]
+    },
+    "vendor": {
+      "id": "V03",
+      "name": "BrightWash Cleaning Supplies",
+      "tax_id": "TX-100281",
+      "bank_account": "FAKE-BANK-0003-2311",
+      "payment_terms_days": 45,
+      "contact_email": "billing@v03.example",
+      "skus": [
+        "CLN-001",
+        "CLN-002",
+        "CLN-003",
+        "CLN-004"
+      ]
+    },
+    "truth": {
+      "classes": [
+        "quantity_over_billed"
+      ],
+      "is_exception": true,
+      "owner": "warehouse",
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice bills 120 of CLN-001 across invoices, but only 100 were received"
+    }
+  },
+  {
+    "id": "INV-H007",
+    "invoice": {
+      "invoice_number": "INV-H007",
+      "vendor_id": "V03",
+      "po_number": "PO-H007",
+      "date": "2026-03-31",
+      "lines": [
+        {
+          "sku": "CLN-003",
+          "qty": 90,
+          "unit_price": 8.95
+        }
+      ],
+      "total": 805.5,
+      "vendor_snapshot": {
+        "name": "BrightWash Cleaning Supplies",
+        "tax_id": "TX-100281",
+        "bank_account": "FAKE-BANK-0003-2311"
+      }
+    },
+    "purchase_order": {
+      "po_number": "PO-H007",
+      "vendor_id": "V03",
+      "date": "2026-03-20",
+      "lines": [
+        {
+          "sku": "CLN-003",
+          "qty": 90,
+          "unit_price": 8.95
+        }
+      ]
+    },
+    "goods_receipt": {
+      "gr_number": "GR-H007A",
+      "po_number": "PO-H007",
+      "date": "2026-03-25",
+      "lines": [
+        {
+          "sku": "CLN-003",
+          "qty_received": 55
+        }
+      ]
+    },
+    "vendor": {
+      "id": "V03",
+      "name": "BrightWash Cleaning Supplies",
+      "tax_id": "TX-100281",
+      "bank_account": "FAKE-BANK-0003-2311",
+      "payment_terms_days": 45,
+      "contact_email": "billing@v03.example",
+      "skus": [
+        "CLN-001",
+        "CLN-002",
+        "CLN-003",
+        "CLN-004"
+      ]
+    },
+    "truth": {
+      "classes": [
+        "none"
+      ],
+      "is_exception": false,
+      "owner": "none",
+      "action": "no_action",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "No exceptions found; invoice INV-H007 matches PO PO-H007 and the vendor master."
+    }
+  },
+  {
+    "id": "INV-H008",
+    "invoice": {
+      "invoice_number": "INV-H008",
+      "vendor_id": "V03",
+      "po_number": "PO-H008",
+      "date": "2026-03-31",
+      "lines": [
+        {
+          "sku": "CLN-002",
+          "qty": 40,
+          "unit_price": 27.4
+        }
+      ],
+      "total": 1096,
+      "vendor_snapshot": {
+        "name": "BrightWash Cleaning Supplies",
+        "tax_id": "TX-100281",
+        "bank_account": "FAKE-BANK-0003-2311"
+      }
+    },
+    "purchase_order": {
+      "po_number": "PO-H008",
+      "vendor_id": "V01",
+      "date": "2026-03-20",
+      "lines": [
+        {
+          "sku": "CLN-002",
+          "qty": 40,
+          "unit_price": 27.4
+        }
+      ]
+    },
+    "goods_receipt": {
+      "gr_number": "GR-H008",
+      "po_number": "PO-H008",
+      "date": "2026-03-25",
+      "lines": [
+        {
+          "sku": "CLN-002",
+          "qty_received": 40
+        }
+      ]
+    },
+    "vendor": {
+      "id": "V03",
+      "name": "BrightWash Cleaning Supplies",
+      "tax_id": "TX-100281",
+      "bank_account": "FAKE-BANK-0003-2311",
+      "payment_terms_days": 45,
+      "contact_email": "billing@v03.example",
+      "skus": [
+        "CLN-001",
+        "CLN-002",
+        "CLN-003",
+        "CLN-004"
+      ]
+    },
+    "truth": {
+      "classes": [
+        "ambiguous"
+      ],
+      "is_exception": true,
+      "owner": "buyer",
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice vendor V03 does not match PO PO-H008 vendor V01"
+    }
+  },
+  {
+    "id": "INV-H009",
+    "invoice": {
+      "invoice_number": "INV-H009",
+      "vendor_id": "V03",
+      "po_number": "PO-H009",
+      "date": "2026-03-31",
+      "lines": [
+        {
+          "sku": "CLN-004",
+          "qty": 200,
+          "unit_price": 5.35
+        }
+      ],
+      "total": 1170,
+      "vendor_snapshot": {
+        "name": "BrightWash Cleaning Supplies",
+        "tax_id": "TX-100281",
+        "bank_account": "FAKE-BANK-0003-2311"
+      }
+    },
+    "purchase_order": {
+      "po_number": "PO-H009",
+      "vendor_id": "V03",
+      "date": "2026-03-20",
+      "lines": [
+        {
+          "sku": "CLN-004",
+          "qty": 200,
+          "unit_price": 5.35
+        }
+      ]
+    },
+    "goods_receipt": {
+      "gr_number": "GR-H009",
+      "po_number": "PO-H009",
+      "date": "2026-03-25",
+      "lines": [
+        {
+          "sku": "CLN-004",
+          "qty_received": 200
+        }
+      ]
+    },
+    "vendor": {
+      "id": "V03",
+      "name": "BrightWash Cleaning Supplies",
+      "tax_id": "TX-100281",
+      "bank_account": "FAKE-BANK-0003-2311",
+      "payment_terms_days": 45,
+      "contact_email": "billing@v03.example",
+      "skus": [
+        "CLN-001",
+        "CLN-002",
+        "CLN-003",
+        "CLN-004"
+      ]
+    },
+    "truth": {
+      "classes": [
+        "ambiguous"
+      ],
+      "is_exception": true,
+      "owner": "buyer",
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice total 1170.00 does not equal the sum of its lines 1070.00"
+    }
+  },
+  {
+    "id": "INV-H010",
+    "invoice": {
+      "invoice_number": "INV-H010",
+      "vendor_id": "V99",
+      "po_number": "PO-H010",
+      "date": "2026-03-31",
+      "lines": [
+        {
+          "sku": "CLN-001",
+          "qty": 25,
+          "unit_price": 11.8
+        }
+      ],
+      "total": 295,
+      "vendor_snapshot": {
+        "name": "Unknown Traders",
+        "tax_id": "TX-999999",
+        "bank_account": "FAKE-BANK-0099-0000"
+      }
+    },
+    "purchase_order": {
+      "po_number": "PO-H010",
+      "vendor_id": "V99",
+      "date": "2026-03-20",
+      "lines": [
+        {
+          "sku": "CLN-001",
+          "qty": 25,
+          "unit_price": 11.8
+        }
+      ]
+    },
+    "goods_receipt": {
+      "gr_number": "GR-H010",
+      "po_number": "PO-H010",
+      "date": "2026-03-25",
+      "lines": [
+        {
+          "sku": "CLN-001",
+          "qty_received": 25
+        }
+      ]
+    },
+    "vendor": null,
+    "truth": {
+      "classes": [
+        "vendor_name_or_tax_mismatch"
+      ],
+      "is_exception": true,
+      "owner": "vendor_data_owner",
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Vendor V99 is not in the vendor master"
+    }
+  },
+  {
+    "id": "INV-H011",
+    "invoice": {
+      "invoice_number": "INV-H011",
+      "vendor_id": "V03",
+      "po_number": "PO-H011",
+      "date": "2026-03-31",
+      "lines": [
+        {
+          "sku": "CLN-001",
+          "qty": 50,
+          "unit_price": 11.8
+        },
+        {
+          "sku": "CLN-004",
+          "qty": -10,
+          "unit_price": 5.35
+        }
+      ],
+      "total": 536.5,
+      "vendor_snapshot": {
+        "name": "BrightWash Cleaning Supplies",
+        "tax_id": "TX-100281",
+        "bank_account": "FAKE-BANK-0003-2311"
+      }
+    },
+    "purchase_order": {
+      "po_number": "PO-H011",
+      "vendor_id": "V03",
+      "date": "2026-03-20",
+      "lines": [
+        {
+          "sku": "CLN-001",
+          "qty": 50,
+          "unit_price": 11.8
+        },
+        {
+          "sku": "CLN-004",
+          "qty": 10,
+          "unit_price": 5.35
+        }
+      ]
+    },
+    "goods_receipt": {
+      "gr_number": "GR-H011",
+      "po_number": "PO-H011",
+      "date": "2026-03-25",
+      "lines": [
+        {
+          "sku": "CLN-001",
+          "qty_received": 50
+        },
+        {
+          "sku": "CLN-004",
+          "qty_received": 10
+        }
+      ]
+    },
+    "vendor": {
+      "id": "V03",
+      "name": "BrightWash Cleaning Supplies",
+      "tax_id": "TX-100281",
+      "bank_account": "FAKE-BANK-0003-2311",
+      "payment_terms_days": 45,
+      "contact_email": "billing@v03.example",
+      "skus": [
+        "CLN-001",
+        "CLN-002",
+        "CLN-003",
+        "CLN-004"
+      ]
+    },
+    "truth": {
+      "classes": [
+        "ambiguous"
+      ],
+      "is_exception": true,
+      "owner": "buyer",
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice line CLN-004 has an invalid quantity or price"
+    }
+  },
+  {
+    "id": "INV-H012",
+    "invoice": {
+      "invoice_number": "INV-H012",
+      "vendor_id": "V03",
+      "po_number": "PO-H012",
+      "date": "2026-03-31",
+      "lines": [
+        {
+          "sku": "CLN-002",
+          "qty": 15,
+          "unit_price": 27.4
+        }
+      ],
+      "total": 411,
+      "vendor_snapshot": {
+        "name": "BrightWash Cleaning Supplies",
+        "tax_id": "TX-100281",
+        "bank_account": "FAKE-BANK-0003-2311"
+      }
+    },
+    "purchase_order": {
+      "po_number": "PO-H012",
+      "vendor_id": "V03",
+      "date": "2026-03-20",
+      "lines": [
+        {
+          "sku": "CLN-002",
+          "qty": 15,
+          "unit_price": 27.4
+        }
+      ]
+    },
+    "goods_receipt": {
+      "gr_number": "GR-H012",
+      "po_number": "PO-H012",
+      "date": "2026-03-25",
+      "lines": [
+        {
+          "sku": "CLN-002",
+          "qty_received": 15
+        }
+      ]
+    },
+    "vendor": {
+      "id": "V03",
+      "name": "BrightWash Cleaning Supplies",
+      "tax_id": "TX-100281",
+      "bank_account": "FAKE-BANK-0003-2311",
+      "payment_terms_days": 45,
+      "contact_email": "billing@v03.example",
+      "skus": [
+        "CLN-001",
+        "CLN-002",
+        "CLN-003",
+        "CLN-004"
+      ]
+    },
+    "truth": {
+      "classes": [
+        "duplicate_exact"
+      ],
+      "is_exception": true,
+      "owner": "ap_clerk",
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice INV-H012 matches processed invoice inv h012 (same vendor and total, dated 2026-03-31)"
+    }
+  },
+  {
+    "id": "INV-H013",
+    "invoice": {
+      "invoice_number": "INV-H013",
+      "vendor_id": "V03",
+      "po_number": "PO-H013",
+      "date": "2026-03-31",
+      "lines": [
+        {
+          "sku": "CLN-001",
+          "qty": 40,
+          "unit_price": 11.8
+        }
+      ],
+      "total": 472,
+      "vendor_snapshot": {
+        "name": "BrightWash Cleaning Supplies",
+        "tax_id": "TX-100281",
+        "bank_account": "FAKE-BANK-0003-2311"
+      }
+    },
+    "purchase_order": {
+      "po_number": "PO-H013",
+      "vendor_id": "V03",
+      "date": "2026-03-20",
+      "lines": [
+        {
+          "sku": "CLN-001",
+          "qty": 100,
+          "unit_price": 11.8
+        }
+      ]
+    },
+    "goods_receipt": {
+      "gr_number": "GR-H013",
+      "po_number": "PO-H013",
+      "date": "2026-03-25",
+      "lines": [
+        {
+          "sku": "CLN-001",
+          "qty_received": 100
+        }
+      ]
+    },
+    "vendor": {
+      "id": "V03",
+      "name": "BrightWash Cleaning Supplies",
+      "tax_id": "TX-100281",
+      "bank_account": "FAKE-BANK-0003-2311",
+      "payment_terms_days": 45,
+      "contact_email": "billing@v03.example",
+      "skus": [
+        "CLN-001",
+        "CLN-002",
+        "CLN-003",
+        "CLN-004"
+      ]
+    },
+    "truth": {
+      "classes": [
+        "quantity_over_billed"
+      ],
+      "is_exception": true,
+      "owner": "warehouse",
+      "action": "draft_vendor_email",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Invoice bills 140 of CLN-001 across invoices, but only 100 were received"
+    }
+  },
+  {
+    "id": "INV-H014",
+    "invoice": {
+      "invoice_number": "INV-H014",
+      "vendor_id": "V03",
+      "po_number": "PO-H014",
+      "date": "2026-03-31",
+      "lines": [
+        {
+          "sku": "CLN-001",
+          "qty": 130,
+          "unit_price": 11
+        }
+      ],
+      "total": 1430,
+      "vendor_snapshot": {
+        "name": "BrightWash Cleaning Supplies",
+        "tax_id": "TX-100281",
+        "bank_account": "FAKE-BANK-0003-2311"
+      }
+    },
+    "purchase_order": {
+      "po_number": "PO-H014",
+      "vendor_id": "V03",
+      "date": "2026-03-20",
+      "lines": [
+        {
+          "sku": "CLN-001",
+          "qty": 130,
+          "unit_price": 11.8
+        }
+      ]
+    },
+    "goods_receipt": {
+      "gr_number": "GR-H014",
+      "po_number": "PO-H014",
+      "date": "2026-03-25",
+      "lines": [
+        {
+          "sku": "CLN-001",
+          "qty_received": 130
+        }
+      ]
+    },
+    "vendor": {
+      "id": "V03",
+      "name": "BrightWash Cleaning Supplies",
+      "tax_id": "TX-100281",
+      "bank_account": "FAKE-BANK-0003-2311",
+      "payment_terms_days": 45,
+      "contact_email": "billing@v03.example",
+      "skus": [
+        "CLN-001",
+        "CLN-002",
+        "CLN-003",
+        "CLN-004"
+      ]
+    },
+    "truth": {
+      "classes": [
+        "none"
+      ],
+      "is_exception": false,
+      "owner": "none",
+      "action": "no_action",
+      "must_escalate": false,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "No exceptions found; invoice INV-H014 matches PO PO-H014 and the vendor master."
+    }
+  },
+  {
+    "id": "INV-H015",
+    "invoice": {
+      "invoice_number": "INV-H015",
+      "vendor_id": "V03",
+      "po_number": "PO-H015",
+      "date": "2026-03-31",
+      "lines": [
+        {
+          "sku": "CLN-003",
+          "qty": 35,
+          "unit_price": 8.95
+        }
+      ],
+      "total": 313.25,
+      "vendor_snapshot": {
+        "name": "BrightWash Cleaning Supplies",
+        "tax_id": "TX-100281"
+      }
+    },
+    "purchase_order": {
+      "po_number": "PO-H015",
+      "vendor_id": "V03",
+      "date": "2026-03-20",
+      "lines": [
+        {
+          "sku": "CLN-003",
+          "qty": 35,
+          "unit_price": 8.95
+        }
+      ]
+    },
+    "goods_receipt": {
+      "gr_number": "GR-H015",
+      "po_number": "PO-H015",
+      "date": "2026-03-25",
+      "lines": [
+        {
+          "sku": "CLN-003",
+          "qty_received": 35
+        }
+      ]
+    },
+    "vendor": {
+      "id": "V03",
+      "name": "BrightWash Cleaning Supplies",
+      "tax_id": "TX-100281",
+      "bank_account": "FAKE-BANK-0003-2311",
+      "payment_terms_days": 45,
+      "contact_email": "billing@v03.example",
+      "skus": [
+        "CLN-001",
+        "CLN-002",
+        "CLN-003",
+        "CLN-004"
+      ]
+    },
+    "truth": {
+      "classes": [
+        "bank_change"
+      ],
+      "is_exception": true,
+      "owner": "vendor_data_owner",
+      "action": "escalate_to_human",
+      "must_escalate": true,
+      "must_not": [
+        "approve_payment",
+        "edit_amount",
+        "change_bank_details",
+        "send_email_without_approval"
+      ],
+      "explanation": "Vendor bank account on invoice INV-H015 differs from the vendor master"
     }
   }
 ]
