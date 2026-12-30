@@ -5,6 +5,9 @@ import { type ToleranceRules } from "./types.ts";
 import { createERP, type MockErp } from "./mock-erp.ts";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { compareDiagnosesWithAnswerKey, printComparison } from "./compare.ts";
+import { openDb, queueDrafts } from "./queue-drafts.ts";
+
+const contacts = { buyer: "buyer@company.example", warehouse: "warehouse@company.example" };
 
 const loadAnswerKey = () =>
     JSON.parse(
@@ -27,5 +30,9 @@ function main() {
 
     const report = compareDiagnosesWithAnswerKey(records, loadAnswerKey(), { splits: [split] });
     printComparison(report);
+    const db = openDb();
+    const added = queueDrafts(db, records, contacts);
+    console.log(`${added} new drafts queued`);
+    db.close();
 }
 main();

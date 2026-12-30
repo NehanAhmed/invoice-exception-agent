@@ -146,10 +146,11 @@ export interface Diagnosis {
 }
 
 export interface CaseFile {
-  id:string;
+  id: string;
   invoice: Invoice;
   purchase_order: PurchaseOrder | null;
   goods_receipt: GoodsReceipt | null;
   vendor: Vendor | null;
   truth: Truth;
+  findings: { cls: FaultClass; dtl: string }[];
 }
