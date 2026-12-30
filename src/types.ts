@@ -154,3 +154,7 @@ export interface CaseFile {
   truth: Truth;
   findings: { cls: FaultClass; dtl: string }[];
 }
+
+export type StoredDraft = { recipient: string; cc: string; subject: string; body: string };
+export type DraftRow = { invoice_number: string; recipient: string; subject: string };
+
