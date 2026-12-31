@@ -4,7 +4,7 @@ A rules-based invoice exception workflow (no LLM): checks synthetic invoices aga
 
 ## Result
 
-Dev: 55/55 (40 generated + 15 hand-written). Holdout: 10/10. Under-escalated: 0. All data is synthetic; the holdout is small and lightly exposed, and the scores cover diagnosis only. See [CASE_STUDY.md](CASE_STUDY.md).
+Dev: 55/55 (40 generated + 15 hand-written). Holdout: 10/10. Under-escalated: 0. All data is synthetic; the holdout is small and lightly exposed, and the scores cover diagnosis only. See [CASE-STUDY.md](CASE-STUDY.md).
 
 ## How it works
 
@@ -99,7 +99,7 @@ AI helped with the policies, data generator, eval runner, edge cases and much of
 
 ## Links
 
-- Case study: [CASE_STUDY.md](CASE_STUDY.md)
+- Case study: [CASE-STUDY.md](CASE-STUDY.md)
 - Portfolio page: https://nehan.site/projects/invoice-exception-workflow
 
 ---
