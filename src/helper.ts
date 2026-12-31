@@ -10,6 +10,7 @@ import type {
     Owner,
     PoLine,
     PurchaseOrder,
+    StoredDraft,
     ToleranceRules,
     Vendor,
 } from "./types.ts";
@@ -372,6 +373,7 @@ export function diagnose(erp: MockErp, rules: ToleranceRules): CaseFile[] {
             purchase_order: po,
             goods_receipt: grs[0] ?? null,
             vendor,
+            findings: findings.map(({ cls, dtl }) => ({ cls, dtl })),
             truth: {
                 classes,
                 is_exception: found.length > 0,
@@ -383,4 +385,18 @@ export function diagnose(erp: MockErp, rules: ToleranceRules): CaseFile[] {
             },
         };
     });
+}
+
+export function sendEmail(draft: StoredDraft): void {
+    const cc: string[] = JSON.parse(draft.cc);
+    console.log(
+        [
+            "--- MOCK EMAIL (not sent) ---",
+            `To: ${draft.recipient}`,
+            `Cc: ${cc.join(", ") || "-"}`,
+            `Subject: ${draft.subject}`,
+            "",
+            draft.body,
+        ].join("\n"),
+    );
 }

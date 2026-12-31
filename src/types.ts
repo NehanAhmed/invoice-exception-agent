@@ -146,10 +146,15 @@ export interface Diagnosis {
 }
 
 export interface CaseFile {
-  id:string;
+  id: string;
   invoice: Invoice;
   purchase_order: PurchaseOrder | null;
   goods_receipt: GoodsReceipt | null;
   vendor: Vendor | null;
   truth: Truth;
+  findings: { cls: FaultClass; dtl: string }[];
 }
+
+export type StoredDraft = { recipient: string; cc: string; subject: string; body: string };
+export type DraftRow = { invoice_number: string; recipient: string; subject: string };
+

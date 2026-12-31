@@ -1,23 +1,24 @@
-A AI Agent that is integrated in the invoice system of a company and then review the exception( the invoices that does not match a format or have incomplete info or have mismatch price or a mismatch contact info or tax information incomplete) invoices. Find the real problem of why are they failing by calling the tools to get the real data of the products and company provided details. Check them against the invoices. List the causes of why it failed. Find the minimal and best solution to fix it and draft a email for the vendor and ping a human in the loop for the approval of email sending or escalate it to a available AP Clerk if the solution is out of limit of the agent with the solution.
+Invoice Exception Workflow (v1)
 
-FIVE HARD QUESTIONS:
+For the AP clerk. Today, when an invoice fails matching, you work out what is wrong, who can fix it, and write to them yourself.
 
-Q1. "What if the agent writes a wrong draft"
+This tool checks each invoice against the PO, goods receipt, vendor record and processed invoices, and lists what failed. For price, quantity, missing PO and missing receipt problems it drafts an email to the buyer or warehouse. You approve or reject it. Nothing is sent without your approval (sending is mocked in v1). Bank changes, duplicates, vendor mismatches and unclear cases are marked for a human and no email is drafted.
 
-A1. The draft is first reviewed by a real human and send after they approve.
+It uses fixed rules and email templates, not AI.
 
-Q2. "What if Agent hallucinates"
+FIVE HARD QUESTIONS
 
-A2. It is AI and it can hallucinate but we have ensured to no make him hallucinate.
+Q1. What if a draft is wrong?
+A1. It stays pending until a person approves it, and can be rejected with a reason.
 
-Q3. "What if agent fails or break mid review of exception or finding solution"
+Q2. Can it hallucinate?
+A2. No LLM is used, so it cannot invent text the way a model can. It can still be wrong: a missing rule, a bug or bad input data gives a wrong result.
 
-A3. If the agent breaks mid call or mid review or fix. It Transfer it to a human queue with the state at it failed.
+Q3. What if it fails halfway?
+A3. Run it again. Drafts already saved are not duplicated or reset. It does not resume from the point of failure.
 
-Q4. "Who is the person it escalates the issue to"
+Q4. Who handles escalated invoices?
+A4. A person, such as the AP clerk or vendor data owner. v1 marks them in the diagnosis output; it has no assignment or review queue.
 
-A4. It will be a clerk that is on the review line and is available. It Passes it in the queue and the available person picks it. 
-
-Q5. "What if it is a fraud case"
-
-A5. In that case it transfer it to a human with the complete info of the matter and things that say that this is the fraud case.
+Q5. What if it is fraud?
+A5. It does not detect fraud as such. It escalates warning signs, such as a changed bank account or a vendor name mismatch, for a person to verify.

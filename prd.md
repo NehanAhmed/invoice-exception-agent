@@ -1,27 +1,43 @@
-## PROBLEM STATEMENT:
+# Invoice Exception Workflow (rules-based, v1)
 
-A Company receives over 1000 invoices a day from vendor's. They are checked against the PO and goods invoices and then the faulty receipt's are classified as the "exception". Those are put in a queue from which they are assigned to a person or a clerk that finds the cause of why it failed and then checks what to do to fix it and then reach the vendor for fixing it. This takes a huge load of time and many hours wasted in waiting for a reply from the vendor. 
+## Problem statement
 
-## GIVEN: 
+An imaginary company receives over 1,000 vendor invoices a day (assumed volume). Each is checked against the purchase order (PO) and goods receipt. Invoices that fail are "exceptions". An accounts payable (AP) clerk has to find the cause, work out who can fix it and contact them. This takes hours of work and waiting.
 
-Company's PO and invoice details and vendor record and tolerance policy.
+## Given
 
-## UNKNOWN: 
+Invoices, POs, goods receipts, vendor records, processed invoices and a tolerance policy (all synthetic).
 
-The cause of the exception and safe next action for it and a draft message.
+## Unknown
 
-## CONDITIONS:
+The cause of each exception, the owner, the safe next action and, where allowed, a draft email.
 
-never pays, never edits amounts, never changes bank details, nothing sent without approval.
+## Conditions
 
-## THE SOLUTION TO CREATE: 
+Never pays, never edits amounts, never changes bank details, nothing is sent without approval.
 
-A AI Agent that automatically checks the exceptions invoices and check them against the real values and finds the cause of why it failed. Search the problem and then propose a solution and do what is necesary and is in limit of the agent. If it passess the agents limit then agent should assign it to a person capable. 
+## Solution
 
-## THE END RESULT TO BE EXPECTED:
+A diagnoser written in plain code, with no LLM. It checks each invoice, records every fault found, picks an owner by severity and chooses one action:
 
-A Working agent that removes the unnecessary wasted hours and reduces the manual workloads and automate the workflow.
+- **No action:** the invoice is clean.
+- **Draft email:** missing PO, price variance, over-billed quantity or missing goods receipt. A template drafts an email to the buyer or warehouse, not the vendor. A person approves or rejects it from the CLI. Sending is mocked.
+- **Escalate:** bank change, duplicate, vendor name or tax mismatch, or an ambiguous case. No email is drafted.
 
-## AGENT LIMITS:
+Drafts and their status are stored in SQLite.
 
-An Agent can only retrieve info for the reveiew of the receipt. It cannot write or modify anything. It's limit in the generating of the solution for the invoice is that it cannot generate a solution for a fraud case or it cannot generate a solution to a big task that is like require a large effort or it is some heavy stuff that needs to be dealt with by human efforts. These things are defined in the policy.
+## Limits
+
+- It reads business data only. It writes its own diagnosis file and draft database.
+- Only price increases above 2% are flagged. Lower prices pass.
+- Duplicate and prior-billing checks compare against processed invoices only, not other invoices in the same batch.
+- One currency only.
+- Tested on synthetic data only.
+
+## Not built
+
+A review queue for escalated invoices (they appear only in the diagnosis output file), real email, reply tracking, rechecking after a fix, vendor follow-up, user identity checks and any LLM step.
+
+## Expected result
+
+Less manual work in diagnosing exceptions and writing the first email. Time saved has not been measured.

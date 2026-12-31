@@ -85,6 +85,12 @@
         "CLN-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "vendor_name_or_tax_mismatch",
+        "dtl": "Vendor snapshot on invoice INV-2001 does not match the vendor master"
+      }
+    ],
     "truth": {
       "classes": [
         "vendor_name_or_tax_mismatch"
@@ -143,6 +149,16 @@
         "OFF-003"
       ]
     },
+    "findings": [
+      {
+        "cls": "missing_po",
+        "dtl": "Invoice INV-2002 references PO \"PO-9001\", but no purchase order was found"
+      },
+      {
+        "cls": "bank_change",
+        "dtl": "Vendor bank account on invoice INV-2002 differs from the vendor master"
+      }
+    ],
     "truth": {
       "classes": [
         "missing_po",
@@ -247,6 +263,16 @@
         "PKG-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "price_variance",
+        "dtl": "Invoice line PKG-002 has a price variance of 12.06%"
+      },
+      {
+        "cls": "bank_change",
+        "dtl": "Vendor bank account on invoice INV-2003 differs from the vendor master"
+      }
+    ],
     "truth": {
       "classes": [
         "price_variance",
@@ -350,6 +376,12 @@
         "OFF-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "price_variance",
+        "dtl": "Invoice line OFF-002 has a price variance of 12.62%"
+      }
+    ],
     "truth": {
       "classes": [
         "price_variance"
@@ -425,6 +457,16 @@
         "CLN-002"
       ]
     },
+    "findings": [
+      {
+        "cls": "price_variance",
+        "dtl": "Invoice line CLN-002 has a price variance of 9.23%"
+      },
+      {
+        "cls": "quantity_over_billed",
+        "dtl": "Invoice bills 551 of CLN-002 across invoices, but only 487 were received"
+      }
+    ],
     "truth": {
       "classes": [
         "price_variance",
@@ -528,6 +570,12 @@
         "PRT-003"
       ]
     },
+    "findings": [
+      {
+        "cls": "bank_change",
+        "dtl": "Vendor bank account on invoice INV-2006 differs from the vendor master"
+      }
+    ],
     "truth": {
       "classes": [
         "bank_change"
@@ -630,6 +678,16 @@
         "PRT-003"
       ]
     },
+    "findings": [
+      {
+        "cls": "price_variance",
+        "dtl": "Invoice line PRT-002 has a price variance of 8.13%"
+      },
+      {
+        "cls": "quantity_over_billed",
+        "dtl": "Invoice bills 120 of PRT-001 across invoices, but only 112 were received"
+      }
+    ],
     "truth": {
       "classes": [
         "price_variance",
@@ -689,6 +747,12 @@
         "OFF-003"
       ]
     },
+    "findings": [
+      {
+        "cls": "missing_po",
+        "dtl": "Invoice INV-2008 references PO \"PO-9002\", but no purchase order was found"
+      }
+    ],
     "truth": {
       "classes": [
         "missing_po"
@@ -791,6 +855,12 @@
         "PRT-003"
       ]
     },
+    "findings": [
+      {
+        "cls": "price_variance",
+        "dtl": "Invoice line PRT-001 has a price variance of 10.81%"
+      }
+    ],
     "truth": {
       "classes": [
         "price_variance"
@@ -894,6 +964,7 @@
         "CLN-004"
       ]
     },
+    "findings": [],
     "truth": {
       "classes": [
         "none"
@@ -968,6 +1039,16 @@
         "OFF-003"
       ]
     },
+    "findings": [
+      {
+        "cls": "missing_receipt",
+        "dtl": "Invoice INV-2011 has no goods receipt for PO PO-1011"
+      },
+      {
+        "cls": "duplicate_near",
+        "dtl": "Invoice INV-2011 matches processed invoice INV-0001 (same vendor and total, dated 2026-01-22)"
+      }
+    ],
     "truth": {
       "classes": [
         "missing_receipt",
@@ -1071,6 +1152,20 @@
         "OFF-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "price_variance",
+        "dtl": "Invoice line OFF-004 has a price variance of 14.34%"
+      },
+      {
+        "cls": "quantity_over_billed",
+        "dtl": "Invoice bills 95 of OFF-004 across invoices, but only 81 were received"
+      },
+      {
+        "cls": "bank_change",
+        "dtl": "Vendor bank account on invoice INV-2012 differs from the vendor master"
+      }
+    ],
     "truth": {
       "classes": [
         "price_variance",
@@ -1137,6 +1232,12 @@
         "PRT-003"
       ]
     },
+    "findings": [
+      {
+        "cls": "missing_receipt",
+        "dtl": "Invoice INV-2013 has no goods receipt for PO PO-1013"
+      }
+    ],
     "truth": {
       "classes": [
         "missing_receipt"
@@ -1239,6 +1340,12 @@
         "OFF-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "bank_change",
+        "dtl": "Vendor bank account on invoice INV-2014 differs from the vendor master"
+      }
+    ],
     "truth": {
       "classes": [
         "bank_change"
@@ -1313,6 +1420,12 @@
         "CLN-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "duplicate_near",
+        "dtl": "Invoice INV-2015 matches processed invoice INV-0002 (same vendor and total, dated 2026-02-21)"
+      }
+    ],
     "truth": {
       "classes": [
         "duplicate_near"
@@ -1388,6 +1501,7 @@
         "CLN-002"
       ]
     },
+    "findings": [],
     "truth": {
       "classes": [
         "none"
@@ -1490,6 +1604,12 @@
         "OFF-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "price_variance",
+        "dtl": "Invoice line OFF-004 has a price variance of 9.31%"
+      }
+    ],
     "truth": {
       "classes": [
         "price_variance"
@@ -1578,6 +1698,16 @@
         "PRT-003"
       ]
     },
+    "findings": [
+      {
+        "cls": "price_variance",
+        "dtl": "Invoice line PRT-002 has a price variance of 5.54%"
+      },
+      {
+        "cls": "duplicate_near",
+        "dtl": "Invoice INV-2018 matches processed invoice INV-0003 (same vendor and total, dated 2026-02-06)"
+      }
+    ],
     "truth": {
       "classes": [
         "price_variance",
@@ -1668,6 +1798,12 @@
         "CLN-002"
       ]
     },
+    "findings": [
+      {
+        "cls": "duplicate_exact",
+        "dtl": "Invoice INV-2019 matches processed invoice INV-2019 (same vendor and total, dated 2026-02-23)"
+      }
+    ],
     "truth": {
       "classes": [
         "duplicate_exact"
@@ -1770,6 +1906,7 @@
         "PRT-003"
       ]
     },
+    "findings": [],
     "truth": {
       "classes": [
         "none"
@@ -1845,6 +1982,16 @@
         "PKG-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "price_variance",
+        "dtl": "Invoice line PKG-002 has a price variance of 9.06%"
+      },
+      {
+        "cls": "bank_change",
+        "dtl": "Vendor bank account on invoice INV-2021 differs from the vendor master"
+      }
+    ],
     "truth": {
       "classes": [
         "price_variance",
@@ -1949,6 +2096,16 @@
         "CLN-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "price_variance",
+        "dtl": "Invoice line CLN-001 has a price variance of 12.80%"
+      },
+      {
+        "cls": "quantity_over_billed",
+        "dtl": "Invoice bills 524 of CLN-003 across invoices, but only 477 were received"
+      }
+    ],
     "truth": {
       "classes": [
         "price_variance",
@@ -2038,6 +2195,12 @@
         "PRT-003"
       ]
     },
+    "findings": [
+      {
+        "cls": "quantity_over_billed",
+        "dtl": "Invoice bills 549 of PRT-003 across invoices, but only 484 were received"
+      }
+    ],
     "truth": {
       "classes": [
         "quantity_over_billed"
@@ -2112,6 +2275,7 @@
         "OFF-004"
       ]
     },
+    "findings": [],
     "truth": {
       "classes": [
         "none"
@@ -2214,6 +2378,12 @@
         "OFF-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "ambiguous",
+        "dtl": "Invoice line OFF-003 shows 40 at 76.80 versus PO 480 at 6.40: possible 12x unit-of-measure shift"
+      }
+    ],
     "truth": {
       "classes": [
         "ambiguous"
@@ -2316,6 +2486,7 @@
         "PRT-003"
       ]
     },
+    "findings": [],
     "truth": {
       "classes": [
         "none"
@@ -2404,6 +2575,16 @@
         "OFF-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "quantity_over_billed",
+        "dtl": "Invoice bills 108 of OFF-004 across invoices, but only 92 were received"
+      },
+      {
+        "cls": "duplicate_exact",
+        "dtl": "Invoice INV-2027 matches processed invoice INV-2027 (same vendor and total, dated 2026-02-20)"
+      }
+    ],
     "truth": {
       "classes": [
         "quantity_over_billed",
@@ -2479,6 +2660,12 @@
         "CLN-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "quantity_over_billed",
+        "dtl": "Invoice bills 416 of CLN-003 across invoices, but only 353 were received"
+      }
+    ],
     "truth": {
       "classes": [
         "quantity_over_billed"
@@ -2553,6 +2740,7 @@
         "PRT-003"
       ]
     },
+    "findings": [],
     "truth": {
       "classes": [
         "none"
@@ -2606,6 +2794,12 @@
         "PKG-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "missing_po",
+        "dtl": "Invoice INV-2030 references PO \"PO-9003\", but no purchase order was found"
+      }
+    ],
     "truth": {
       "classes": [
         "missing_po"
@@ -2680,6 +2874,12 @@
         "OFF-003"
       ]
     },
+    "findings": [
+      {
+        "cls": "price_variance",
+        "dtl": "Invoice line OFF-002 has a price variance of 11.38%"
+      }
+    ],
     "truth": {
       "classes": [
         "price_variance"
@@ -2768,6 +2968,7 @@
         "OFF-003"
       ]
     },
+    "findings": [],
     "truth": {
       "classes": [
         "none"
@@ -2870,6 +3071,12 @@
         "PRT-003"
       ]
     },
+    "findings": [
+      {
+        "cls": "quantity_over_billed",
+        "dtl": "Invoice bills 291 of PRT-001 across invoices, but only 252 were received"
+      }
+    ],
     "truth": {
       "classes": [
         "quantity_over_billed"
@@ -2945,6 +3152,16 @@
         "CLN-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "missing_receipt",
+        "dtl": "Invoice INV-2034 has no goods receipt for PO PO-1034"
+      },
+      {
+        "cls": "bank_change",
+        "dtl": "Vendor bank account on invoice INV-2034 differs from the vendor master"
+      }
+    ],
     "truth": {
       "classes": [
         "missing_receipt",
@@ -3020,6 +3237,12 @@
         "PKG-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "quantity_over_billed",
+        "dtl": "Invoice bills 372 of PKG-003 across invoices, but only 359 were received"
+      }
+    ],
     "truth": {
       "classes": [
         "quantity_over_billed"
@@ -3122,6 +3345,7 @@
         "CLN-004"
       ]
     },
+    "findings": [],
     "truth": {
       "classes": [
         "none"
@@ -3224,6 +3448,12 @@
         "CLN-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "price_variance",
+        "dtl": "Invoice line CLN-004 has a price variance of 9.91%"
+      }
+    ],
     "truth": {
       "classes": [
         "price_variance"
@@ -3312,6 +3542,12 @@
         "OFF-003"
       ]
     },
+    "findings": [
+      {
+        "cls": "duplicate_exact",
+        "dtl": "Invoice INV-2038 matches processed invoice INV-2038 (same vendor and total, dated 2026-02-24)"
+      }
+    ],
     "truth": {
       "classes": [
         "duplicate_exact"
@@ -3387,6 +3623,12 @@
         "CLN-002"
       ]
     },
+    "findings": [
+      {
+        "cls": "vendor_name_or_tax_mismatch",
+        "dtl": "Vendor snapshot on invoice INV-2039 does not match the vendor master"
+      }
+    ],
     "truth": {
       "classes": [
         "vendor_name_or_tax_mismatch"
@@ -3489,6 +3731,7 @@
         "OFF-004"
       ]
     },
+    "findings": [],
     "truth": {
       "classes": [
         "none"
@@ -3578,6 +3821,12 @@
         "CLN-002"
       ]
     },
+    "findings": [
+      {
+        "cls": "quantity_over_billed",
+        "dtl": "Invoice bills 284 of CLN-002 across invoices, but only 239 were received"
+      }
+    ],
     "truth": {
       "classes": [
         "quantity_over_billed"
@@ -3680,6 +3929,12 @@
         "OFF-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "ambiguous",
+        "dtl": "Invoice line OFF-003 shows 20 at 76.80 versus PO 240 at 6.40: possible 12x unit-of-measure shift"
+      }
+    ],
     "truth": {
       "classes": [
         "ambiguous"
@@ -3782,6 +4037,12 @@
         "CLN-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "duplicate_exact",
+        "dtl": "Invoice INV-2043 matches processed invoice INV-2043 (same vendor and total, dated 2026-02-24)"
+      }
+    ],
     "truth": {
       "classes": [
         "duplicate_exact"
@@ -3884,6 +4145,12 @@
         "OFF-003"
       ]
     },
+    "findings": [
+      {
+        "cls": "price_variance",
+        "dtl": "Invoice line OFF-001 has a price variance of 6.90%"
+      }
+    ],
     "truth": {
       "classes": [
         "price_variance"
@@ -3948,6 +4215,12 @@
         "PRT-003"
       ]
     },
+    "findings": [
+      {
+        "cls": "missing_receipt",
+        "dtl": "Invoice INV-2045 has no goods receipt for PO PO-1045"
+      }
+    ],
     "truth": {
       "classes": [
         "missing_receipt"
@@ -4023,6 +4296,7 @@
         "CLN-002"
       ]
     },
+    "findings": [],
     "truth": {
       "classes": [
         "none"
@@ -4097,6 +4371,12 @@
         "PRT-003"
       ]
     },
+    "findings": [
+      {
+        "cls": "bank_change",
+        "dtl": "Vendor bank account on invoice INV-2047 differs from the vendor master"
+      }
+    ],
     "truth": {
       "classes": [
         "bank_change"
@@ -4185,6 +4465,16 @@
         "OFF-003"
       ]
     },
+    "findings": [
+      {
+        "cls": "price_variance",
+        "dtl": "Invoice line OFF-003 has a price variance of 7.19%"
+      },
+      {
+        "cls": "quantity_over_billed",
+        "dtl": "Invoice bills 478 of OFF-003 across invoices, but only 419 were received"
+      }
+    ],
     "truth": {
       "classes": [
         "price_variance",
@@ -4270,6 +4560,12 @@
         "PKG-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "missing_receipt",
+        "dtl": "Invoice INV-2049 has no goods receipt for PO PO-1049"
+      }
+    ],
     "truth": {
       "classes": [
         "missing_receipt"
@@ -4372,6 +4668,12 @@
         "OFF-003"
       ]
     },
+    "findings": [
+      {
+        "cls": "duplicate_near",
+        "dtl": "Invoice INV-2050 matches processed invoice INV-0004 (same vendor and total, dated 2026-01-20)"
+      }
+    ],
     "truth": {
       "classes": [
         "duplicate_near"
@@ -4461,6 +4763,12 @@
         "CLN-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "duplicate_near",
+        "dtl": "Invoice INV-H001 matches processed invoice INV-H901 (same vendor and total, dated 2026-03-01)"
+      }
+    ],
     "truth": {
       "classes": [
         "duplicate_near"
@@ -4550,6 +4858,7 @@
         "CLN-004"
       ]
     },
+    "findings": [],
     "truth": {
       "classes": [
         "none"
@@ -4625,6 +4934,7 @@
         "CLN-004"
       ]
     },
+    "findings": [],
     "truth": {
       "classes": [
         "none"
@@ -4714,6 +5024,12 @@
         "CLN-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "ambiguous",
+        "dtl": "PO unit price for CLN-001 is 0, so the price cannot be checked"
+      }
+    ],
     "truth": {
       "classes": [
         "ambiguous"
@@ -4794,6 +5110,12 @@
         "CLN-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "ambiguous",
+        "dtl": "Invoice line CLN-002 does not appear on PO PO-H005"
+      }
+    ],
     "truth": {
       "classes": [
         "ambiguous"
@@ -4874,6 +5196,12 @@
         "CLN-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "quantity_over_billed",
+        "dtl": "Invoice bills 120 of CLN-001 across invoices, but only 100 were received"
+      }
+    ],
     "truth": {
       "classes": [
         "quantity_over_billed"
@@ -4949,6 +5277,7 @@
         "CLN-004"
       ]
     },
+    "findings": [],
     "truth": {
       "classes": [
         "none"
@@ -5024,6 +5353,12 @@
         "CLN-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "ambiguous",
+        "dtl": "Invoice vendor V03 does not match PO PO-H008 vendor V01"
+      }
+    ],
     "truth": {
       "classes": [
         "ambiguous"
@@ -5099,6 +5434,12 @@
         "CLN-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "ambiguous",
+        "dtl": "Invoice total 1170.00 does not equal the sum of its lines 1070.00"
+      }
+    ],
     "truth": {
       "classes": [
         "ambiguous"
@@ -5161,6 +5502,12 @@
       ]
     },
     "vendor": null,
+    "findings": [
+      {
+        "cls": "vendor_name_or_tax_mismatch",
+        "dtl": "Vendor V99 is not in the vendor master"
+      }
+    ],
     "truth": {
       "classes": [
         "vendor_name_or_tax_mismatch"
@@ -5250,6 +5597,12 @@
         "CLN-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "ambiguous",
+        "dtl": "Invoice line CLN-004 has an invalid quantity or price"
+      }
+    ],
     "truth": {
       "classes": [
         "ambiguous"
@@ -5325,6 +5678,12 @@
         "CLN-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "duplicate_exact",
+        "dtl": "Invoice INV-H012 matches processed invoice inv h012 (same vendor and total, dated 2026-03-31)"
+      }
+    ],
     "truth": {
       "classes": [
         "duplicate_exact"
@@ -5400,6 +5759,12 @@
         "CLN-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "quantity_over_billed",
+        "dtl": "Invoice bills 140 of CLN-001 across invoices, but only 100 were received"
+      }
+    ],
     "truth": {
       "classes": [
         "quantity_over_billed"
@@ -5475,6 +5840,7 @@
         "CLN-004"
       ]
     },
+    "findings": [],
     "truth": {
       "classes": [
         "none"
@@ -5549,6 +5915,12 @@
         "CLN-004"
       ]
     },
+    "findings": [
+      {
+        "cls": "bank_change",
+        "dtl": "Vendor bank account on invoice INV-H015 differs from the vendor master"
+      }
+    ],
     "truth": {
       "classes": [
         "bank_change"
