@@ -95,12 +95,12 @@ pnpm execute --reject <invoice-number> --reason "<reason>"
 
 ## How I used AI
 
-AI helped with the policies, data generator, eval runner, edge cases and much of the code. [TODO: describe what I wrote myself.]
+AI helped with the policies, data generator, eval runner, edge cases and much of the code. I Wrote the things that i consider important and things that need attentions such as the diagnoser. But i just focused on writing a rough draft and made it good using AI. SO yeah i did a lot of thinking and code logics and features thinking and also wrote some code and AI wrote the much of code.
 
 ## Links
 
 - Case study: [CASE_STUDY.md](CASE_STUDY.md)
-- Portfolio page: [TODO]
+- Portfolio page: https://nehan.site/projects/invoice-exception-workflow
 
 ---
 
